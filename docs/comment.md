@@ -44,6 +44,30 @@ waline:
 
 ---
 
+---
+
+## 📊 文章卡片评论数
+
+在首页卡片、归档页与热门页的文章条目上显示评论数（气泡图标 + 数量）。
+
+```yaml
+comment_count:
+  enable: true      # 是否在文章卡片上显示评论数
+  cache_minutes: 30 # 本地缓存时长(分钟),避免频繁请求
+```
+
+**说明：**
+
+- 仅 **Twikoo** 与 **Waline** 支持（二者提供批量计数接口），且需已填写真实的 `envId` / `serverURL`
+- **批量请求**：一页内所有文章只发一次请求（Waline 批量接口失败时自动降级为逐个请求）
+- **本地缓存**：结果按路径缓存 `cache_minutes` 分钟，避免重复请求；同时记录在 localStorage 中
+- 未正确配置评论系统时，徽章**不渲染**，不会出现空图标
+- 计数失败的路径会记为 0 并缓存，避免反复重试
+
+> 💡 想清空缓存立即刷新：浏览器控制台执行 `localStorage.removeItem('materialis-comment-count')`
+
+---
+
 ## Twikoo（推荐 · 免费 · 无需服务器）
 
 [Twikoo](https://twikoo.js.org/) 是一个简洁、免费、无需数据库的评论系统，支持 Vercel / 腾讯云托管。

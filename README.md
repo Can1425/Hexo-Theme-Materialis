@@ -83,6 +83,7 @@ hexo deploy   # 部署到远程
 |---|---|---|---|
 | 🏠 Banner 卡片系统 | intro / image / quote / link / stat 多种卡片 | `banner` | [配置](docs/banner.md) |
 | 💬 评论系统 | Twikoo / Waline / Giscus / Disqus（前两者 MD3E 风格覆盖） | `comment` | [配置](docs/comment.md) |
+| 📊 评论数 | 文章卡片显示评论数（Twikoo / Waline） | `comment_count` | [配置](docs/comment.md#-文章卡片评论数) |
 | 🔗 友链 | 主题内置 / Qexo | `links` | [配置](docs/qexo.md) |
 | 💭 说说 | 主题内置 / Qexo | `shuoshuo` | [配置](docs/qexo.md) |
 | 🎵 音乐球 | 网易云音乐播放（支持自建 API） | `music` | [配置](docs/features.md#音乐球) |
