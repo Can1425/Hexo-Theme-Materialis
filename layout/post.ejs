@@ -1195,6 +1195,9 @@
                     </div>
                 </s-card>
 
+                <!-- 互动区:表情点赞 + 赞赏 -->
+                <%- include('widgets/post-actions') %>
+
                 <!-- 相关文章推荐 -->
                 <% if (theme.related_posts && theme.related_posts.enable) {
                     const _maxRelated = Math.max(1, Number(theme.related_posts.max_count) || 3);
@@ -1358,3 +1361,15 @@
     update();
 })();
 </script>
+
+<% if (theme.reading_position && theme.reading_position.enable) { %>
+<script>
+window.READING_POSITION_CONFIG = {
+    enable: true,
+    pageId: '<%= page.path %>',
+    autoScroll: <%= theme.reading_position.auto_scroll === true ? 'true' : 'false' %>,
+    label: '<%= __('post.resume_reading') %>'
+};
+</script>
+<script defer src="<%= url_for('/js/widgets/reading-position.js') %>"></script>
+<% } %>

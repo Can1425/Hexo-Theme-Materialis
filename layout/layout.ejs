@@ -29,6 +29,15 @@
     <%- css('css/widgets/index/post-card.css') %>
     <%- css('css/widgets/page-transition.css') %>
     <%- css('css/widgets/loading.css') %>
+    <%- css('css/widgets/post-extras.css') %>
+    <%- css('css/widgets/announcement.css') %>
+
+    <% if (theme.pwa && theme.pwa.enable) { %>
+    <link rel="manifest" href="<%= url_for('/manifest.json') %>">
+    <meta name="theme-color" content="<%= theme.pwa.theme_color || '#8f4c38' %>">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <% } %>
 
     <!-- KaTeX 数学公式 CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" crossorigin="anonymous">
@@ -78,6 +87,16 @@
         <%- include('widgets/appbar') %>
         <%- include('widgets/sidebar') %>
 
+        <% if (theme.announcement && theme.announcement.enable) { %>
+            <%- include('widgets/announcement') %>
+        <% } %>
+
+        <% if (typeof page !== 'undefined' && page.layout === 'post') { %>
+        <button type="button" class="focus-mode-exit" id="focus-mode-exit" aria-label="<%= __('appbar.exit_focus') %>">
+            <material-icon name="close_fullscreen"></material-icon>
+        </button>
+        <% } %>
+
         <% if (typeof page !== 'undefined' && page.layout === 'post') { %>
         <div class="reading-progress-bar" id="reading-progress-bar">
             <div class="reading-progress-fill" id="reading-progress-fill"></div>
@@ -114,6 +133,18 @@
     <script defer src="<%= url_for('/js/widgets/appbar.js') %>"></script>
     <% if (theme.site_runtime && theme.site_runtime.enable) { %>
     <script defer src="<%= url_for('/js/widgets/site-runtime.js') %>"></script>
+    <% } %>
+    <% if (theme.pwa && theme.pwa.enable) { %>
+    <script>
+    (function () {
+        if (!('serviceWorker' in navigator)) return;
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register('<%= url_for('/sw.js') %>').catch(function (error) {
+                console.warn('Service Worker 注册失败:', error);
+            });
+        });
+    })();
+    </script>
     <% } %>
     <script defer src="<%= url_for('/js/page-transition.js') %>"></script>
     <script>

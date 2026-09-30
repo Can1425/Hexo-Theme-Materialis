@@ -1,0 +1,109 @@
+<%
+/* ===== 文章底部互动区:表情点赞 + 赞赏 ===== */
+const _reactionsOn = theme.post_reactions && theme.post_reactions.enable;
+const _rewardOn = theme.reward && theme.reward.enable;
+const _rewardItems = (_rewardOn && Array.isArray(theme.reward.items)) ? theme.reward.items : [];
+const _hasReward = _rewardOn && _rewardItems.length > 0;
+
+const _emojiList = (_reactionsOn && Array.isArray(theme.post_reactions.emojis) && theme.post_reactions.emojis.length > 0)
+    ? theme.post_reactions.emojis
+    : ['👍', '❤️', '🎉', '😄', '🤔'];
+
+const _normalizeEmoji = function(item) {
+    if (typeof item === 'string') return { key: item, emoji: item, label: '' };
+    if (item && typeof item === 'object') {
+        const e = item.emoji || item.key || '';
+        return { key: item.key || e, emoji: e, label: item.label || '' };
+    }
+    return null;
+};
+const _reactions = _emojiList.map(_normalizeEmoji).filter(Boolean);
+%>
+
+<% if ((_reactionsOn && _reactions.length > 0) || _hasReward) { %>
+<s-card readonly variant="filled" class="post-card-actions">
+    <div class="post-actions-inner">
+        <% if (_reactionsOn && _reactions.length > 0) { %>
+        <div class="post-actions-block">
+            <div class="post-actions-label">
+                <material-icon name="favorite"></material-icon>
+                <span><%= __('post.reactions') %></span>
+            </div>
+            <div class="post-reactions" data-reactions>
+                <% _reactions.forEach(function(item) { %>
+                <button type="button" class="post-reaction" data-reaction-key="<%= item.key %>"
+                        aria-pressed="false" aria-label="<%= item.label || item.emoji %>">
+                    <span class="post-reaction__emoji"><%= item.emoji %></span>
+                    <span class="post-reaction__count" data-reaction-count>0</span>
+                </button>
+                <% }); %>
+            </div>
+        </div>
+        <% } %>
+
+        <% if (_hasReward) { %>
+        <div class="post-actions-block post-actions-block--reward">
+            <div class="post-actions-label">
+                <material-icon name="redeem"></material-icon>
+                <span><%= __('post.reward') %></span>
+            </div>
+            <s-button variant="tonal" class="post-reward-trigger" id="post-reward-trigger">
+                <material-icon slot="start" name="coffee"></material-icon>
+                <%= theme.reward.button_text || __('post.reward_button') %>
+            </s-button>
+        </div>
+        <% } %>
+    </div>
+</s-card>
+
+<% if (_reactionsOn && _reactions.length > 0) { %>
+<script>
+window.POST_REACTIONS_CONFIG = {
+    enable: true,
+    pageId: '<%= page.path %>',
+    reactions: <%- JSON.stringify(_reactions) %>
+};
+</script>
+<script defer src="<%= url_for('/js/widgets/post-reactions.js') %>"></script>
+<% } %>
+
+<% if (_hasReward) { %>
+<s-dialog id="reward-dialog" class="reward-dialog">
+    <div slot="title" class="materialis-dialog-title"><%= __('post.reward') %></div>
+    <div slot="text" class="reward-dialog-content">
+        <% if (theme.reward.tip) { %>
+            <p class="reward-tip"><%= theme.reward.tip %></p>
+        <% } %>
+        <div class="reward-grid">
+            <% _rewardItems.forEach(function(item) { %>
+                <div class="reward-item">
+                    <div class="reward-item__media">
+                        <% if (item.image) { %>
+                            <img src="<%= url_for(item.image) %>" alt="<%= item.name || '' %>" loading="lazy" class="nofancybox">
+                        <% } else { %>
+                            <material-icon name="qr_code_2"></material-icon>
+                        <% } %>
+                    </div>
+                    <div class="reward-item__name"><%= item.name || '' %></div>
+                    <% if (item.desc) { %>
+                        <div class="reward-item__desc"><%= item.desc %></div>
+                    <% } %>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+    <s-button slot="action" variant="text" id="reward-close-btn"><%= __('common.close') || '关闭' %></s-button>
+</s-dialog>
+
+<script>
+(function () {
+    var trigger = document.getElementById('post-reward-trigger');
+    var dialog = document.getElementById('reward-dialog');
+    var closeBtn = document.getElementById('reward-close-btn');
+    if (!trigger || !dialog) return;
+    trigger.addEventListener('click', function () { dialog.opened = true; });
+    if (closeBtn) closeBtn.addEventListener('click', function () { dialog.opened = false; });
+})();
+</script>
+<% } %>
+<% } %>

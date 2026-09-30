@@ -95,4 +95,36 @@
             }
         });
     }
+
+    /* ===== 沉浸式阅读模式 ===== */
+    var focusTrigger = document.getElementById('focus-mode-trigger');
+    if (focusTrigger) {
+        var FOCUS_KEY = 'materialis-focus-mode';
+
+        var setFocus = function (on) {
+            document.body.classList.toggle('focus-mode', on);
+            focusTrigger.classList.toggle('is-active', on);
+            focusTrigger.setAttribute('aria-pressed', String(on));
+            try { writeStorage(FOCUS_KEY, on ? '1' : '0'); } catch (error) {}
+            document.dispatchEvent(new CustomEvent('materialis:focusmode', { detail: { enabled: on } }));
+        };
+
+        focusTrigger.addEventListener('click', function () {
+            setFocus(!document.body.classList.contains('focus-mode'));
+        });
+
+        var focusExit = document.getElementById('focus-mode-exit');
+        if (focusExit) {
+            focusExit.addEventListener('click', function () { setFocus(false); });
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && document.body.classList.contains('focus-mode')) {
+                setFocus(false);
+            }
+        });
+
+        // 恢复上次的沉浸状态
+        if (readStorage(FOCUS_KEY) === '1') setFocus(true);
+    }
 })();
