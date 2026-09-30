@@ -146,6 +146,23 @@
     })();
     </script>
     <% } %>
+    <% if (theme.comment_count && theme.comment_count.enable !== false && theme.comment && (theme.comment.service === 'twikoo' || theme.comment.service === 'waline')) { %>
+    <script>
+    window.COMMENT_COUNT_CONFIG = {
+        enable: true,
+        service: '<%= theme.comment.service %>',
+        cacheMinutes: <%= Number(theme.comment_count.cache_minutes) || 30 %>,
+        twikoo: {
+            envId: '<%= theme.twikoo && theme.twikoo.envId ? theme.twikoo.envId : '' %>',
+            region: '<%= theme.twikoo && theme.twikoo.region ? theme.twikoo.region : '' %>'
+        },
+        waline: {
+            serverURL: '<%= theme.waline && theme.waline.serverURL ? theme.waline.serverURL : '' %>'
+        }
+    };
+    </script>
+    <script defer src="<%= url_for('/js/widgets/comment-count.js') %>"></script>
+    <% } %>
     <script defer src="<%= url_for('/js/page-transition.js') %>"></script>
     <script>
     (function () {

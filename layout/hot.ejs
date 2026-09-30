@@ -309,6 +309,7 @@
                                 <material-icon name="calendar_today"></material-icon>
                                 <%= post.date.format('YYYY-MM-DD') %>
                             </span>
+                            <%- include('widgets/comment-count-chip', { path: post.path, className: 'hot-comments' }) %>
                             <% if (post.categories && post.categories.length) { %>
                                 <span>
                                     <material-icon name="folder"></material-icon>

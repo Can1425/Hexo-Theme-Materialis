@@ -1,0 +1,22 @@
+<%
+/* ===== 评论数徽章(可复用) =====
+ * 用法:include 本文件并传入 path 与 className 两个变量。
+ * 仅在评论系统为 Twikoo / Waline 且已正确配置、并开启 comment_count 时渲染。 */
+const _ccService = (theme.comment && theme.comment.service) || '';
+const _ccSupported = _ccService === 'twikoo' || _ccService === 'waline';
+const _ccEnabled = _ccSupported && theme.comment_count && theme.comment_count.enable !== false;
+
+// 判断对应评论系统是否已填写真实地址(排除占位符)
+const _ccConfigured = _ccService === 'twikoo'
+    ? Boolean(theme.twikoo && theme.twikoo.envId && theme.twikoo.envId !== 'your_server_url')
+    : Boolean(theme.waline && theme.waline.serverURL && theme.waline.serverURL !== 'your_server_url');
+
+const _ccClass = typeof className !== 'undefined' && className ? className : 'comment-count-chip';
+const _ccPath = typeof path !== 'undefined' ? path : (typeof page !== 'undefined' ? page.path : '');
+%>
+<% if (_ccEnabled && _ccConfigured && _ccPath) { %>
+<span class="<%= _ccClass %>" title="<%= __('post.comments') %>">
+    <material-icon name="chat_bubble"></material-icon>
+    <span data-comment-count data-comment-path="<%= _ccPath %>">-</span>
+</span>
+<% } %>

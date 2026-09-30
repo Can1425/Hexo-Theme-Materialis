@@ -324,3 +324,45 @@ body.focus-mode .focus-mode-exit {
         transition: none !important;
     }
 }
+
+/* ========== 评论数徽章(文章卡片 / 归档 / 热门页) ========== */
+.post-card__comments,
+.archives-post-comments,
+.hot-comments {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--s-color-on-surface-variant);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    transition: color 0.3s ease;
+}
+
+.post-card__comments material-icon,
+.archives-post-comments material-icon,
+.hot-comments material-icon {
+    font-size: 0.95rem;
+    opacity: 0.85;
+}
+
+/* 未取到数据前用占位符,取到后淡入 */
+.post-card__comments span[data-comment-count],
+.archives-post-comments span[data-comment-count],
+.hot-comments span[data-comment-count] {
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.post-card__comments.is-loaded span[data-comment-count],
+.archives-post-comments.is-loaded span[data-comment-count],
+.hot-comments.is-loaded span[data-comment-count] {
+    opacity: 1;
+}
+
+/* 卡片悬停时高亮 */
+.post-card:hover .post-card__comments,
+.hot-item:hover .hot-comments,
+.archives-post-item:hover .archives-post-comments {
+    color: var(--s-color-primary);
+}

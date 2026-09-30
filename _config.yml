@@ -4,6 +4,12 @@
 #---start---
 comment:
   service: disqus  # 可选: twikoo, waline, giscus, disqus
+# 文章卡片显示评论数(仅 Twikoo / Waline 支持,数据本地缓存)
+#---start---
+comment_count:
+  enable: true      # 是否在文章卡片上显示评论数
+  cache_minutes: 30 # 本地缓存时长(分钟),避免频繁请求
+#---end---
 twikoo:
   envId: your_server_url # 腾讯云环境ID,vercel填写域名
   region:  # 腾讯云环境需要填写(如 ap-guangzhou),Vercel 留空

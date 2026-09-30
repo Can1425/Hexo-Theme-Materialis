@@ -574,6 +574,7 @@
                                     <material-icon name="schedule"></material-icon>
                                     <%= post.date.format('YYYY-MM-DD') %>
                                 </span>
+                                <%- include('widgets/comment-count-chip', { path: post.path, className: 'archives-post-comments' }) %>
                                 <% if (post.categories && post.categories.length) { %>
                                     <div class="archives-post-categories">
                                         <% post.categories.forEach(function(cat) { %>
