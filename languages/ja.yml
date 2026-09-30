@@ -1,4 +1,5 @@
 common:
+  close: 閉じる
   home: ホーム
   archive: アーカイブ
   category: カテゴリ
@@ -60,6 +61,8 @@ appbar:
   auto_mode: システムに従う
   theme_tooltip: テーマ
   rss: RSS 購読
+  focus_mode: 集中モード
+  exit_focus: 集中モードを終了
 
 tags:
   title: タグ
@@ -77,6 +80,10 @@ post:
   min_read: 分で読了
   words: 字
   related: 関連記事
+  reactions: リアクション
+  reward: サポート
+  reward_button: コーヒーをおごる
+  resume_reading: 続きを読む
 
 sidebar:
   runtime: 稼働時間
@@ -117,3 +124,13 @@ privacy:
 share:
   copy_success: リンクをコピーしました！
   copy_fail: コピーに失敗しました。手動でコピーしてください
+
+announcement:
+  more: 詳細を見る
+  close: お知らせを閉じる
+
+hot:
+  title: 人気記事
+  desc: 閲覧数順（ローカル閲覧履歴に基づく）
+  sort_hot: 人気順
+  sort_new: 新着順

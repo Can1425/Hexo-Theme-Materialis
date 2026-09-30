@@ -48,7 +48,75 @@ site_runtime:
   enable: true  # 是否启用
   start_date: "2023-08-26"  # 建站日期 YYYY-MM-DD
 #---end---
-# 相关文章推荐(文章底部显示同分类/标签的文章)
+# 文章表情点赞(文章底部互动)
+#---start---
+post_reactions:
+  enable: true   # 是否启用
+  emojis:        # 表情列表,支持字符串或 {emoji, label} 对象
+    - "👍"
+    - "❤️"
+    - "🎉"
+    - "😄"
+    - "🤔"
+#---end---
+# 赞赏(文章底部按钮 + 弹窗)
+#---start---
+reward:
+  enable: false          # 是否启用
+  button_text: "请我喝杯咖啡"
+  tip: "如果这篇文章对你有帮助,欢迎打赏支持一下~"
+  items:                 # 收款码列表
+    - name: "微信"
+      image: "/images/reward-wechat.png"
+      desc: "扫码请我喝咖啡"
+    - name: "支付宝"
+      image: "/images/reward-alipay.png"
+      desc: "感谢支持"
+#---end---
+# 阅读位置记忆(下次访问回到上次阅读位置)
+#---start---
+reading_position:
+  enable: true       # 是否启用
+  auto_scroll: false # true 自动跳回上次位置 / false 显示「继续阅读」按钮让用户选择
+#---end---
+# 站点公告栏(可关闭的顶部公告)
+#---start---
+announcement:
+  enable: true        # 是否启用
+  content: "欢迎访问本站,这里有最新的文章与技术分享。"
+  link: ""             # 可选,链接地址
+  link_text: "了解更多" # 链接文字
+  icon: campaign       # Material 图标名
+  type: info           # info / warning / success
+  id: "notice-1"       # 公告标识,修改内容时请同步修改此值以重新提醒用户
+  expire: ""           # 过期日期 YYYY-MM-DD,留空则永久有效
+#---end---
+# 热门文章页(按浏览量排序,自动生成 /hot/ 页面)
+#---start---
+hot_page:
+  enable: true          # 是否生成热门文章页
+  title: "热门文章"      # 页面标题
+#---end---
+# PWA(离线访问 / 安装到桌面)
+#---start---
+pwa:
+  enable: true            # 是否启用
+  name: "Materialis Blog"  # 应用名称
+  short_name: "Materialis" # 短名称(桌面图标)
+  description: "基于 Hexo 与 Material Design 3 的博客"
+  theme_color: "#8f4c38"   # 主题色
+  background_color: "#ffffff"
+  display: standalone      # standalone / fullscreen / minimal-ui / browser
+  version: "v1"            # 缓存版本号,更新站点后修改可强制刷新缓存
+  icons:                   # 应用图标(建议 192x192 与 512x512)
+    # - src: "/images/icon-192.png"
+    #   sizes: "192x192"
+    #   type: "image/png"
+    # - src: "/images/icon-512.png"
+    #   sizes: "512x512"
+    #   type: "image/png"
+  precache: []             # 额外预缓存资源(相对站点根路径)
+#---end---# 相关文章推荐(文章底部显示同分类/标签的文章)
 #---start---
 related_posts:
   enable: true  # 是否启用

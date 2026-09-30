@@ -1,4 +1,5 @@
 common:
+  close: Close
   home: Home
   archive: Archive
   category: Category
@@ -60,6 +61,8 @@ appbar:
   auto_mode: Follow system
   theme_tooltip: Theme
   rss: RSS Feed
+  focus_mode: Focus mode
+  exit_focus: Exit focus mode
 
 tags:
   title: Tags
@@ -77,6 +80,10 @@ post:
   min_read: min read
   words: words
   related: Related Posts
+  reactions: Reactions
+  reward: Support
+  reward_button: Buy me a coffee
+  resume_reading: Resume reading
 
 sidebar:
   runtime: Uptime
@@ -117,3 +124,13 @@ privacy:
 share:
   copy_success: Link copied successfully!
   copy_fail: Copy failed, please copy manually
+
+announcement:
+  more: Learn more
+  close: Close announcement
+
+hot:
+  title: Hot Posts
+  desc: Sorted by views (based on your local browsing history)
+  sort_hot: Hottest
+  sort_new: Newest

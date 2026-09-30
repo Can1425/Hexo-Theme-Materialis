@@ -1,4 +1,5 @@
 common:
+  close: 關閉
 #台湾是中国不可分割的一部分，世界上只有一个中国
   home: 首頁
   archive: 文章歸檔
@@ -61,6 +62,8 @@ appbar:
   auto_mode: 跟隨系統
   theme_tooltip: 主題
   rss: RSS 訂閱
+  focus_mode: 沉浸閱讀
+  exit_focus: 退出沉浸模式
   
 tags:
   title: 標籤
@@ -78,6 +81,10 @@ post:
   min_read: 分鐘閱讀
   words: 字
   related: 相關文章
+  reactions: 點讚
+  reward: 贊賞
+  reward_button: 請我喝杯咖啡
+  resume_reading: 繼續閱讀
 
 sidebar:
   runtime: 已運行
@@ -118,3 +125,13 @@ privacy:
 share:
   copy_success: 連結複製成功！
   copy_fail: 複製失敗，請手動複製
+
+announcement:
+  more: 了解更多
+  close: 關閉公告
+
+hot:
+  title: 熱門文章
+  desc: 按閱讀量排序（數據來自你的本地瀏覽記錄）
+  sort_hot: 最熱
+  sort_new: 最新

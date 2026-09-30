@@ -1,4 +1,5 @@
 common:
+  close: Fermer
   home: Accueil
   archive: Archives
   category: Catégorie
@@ -60,6 +61,8 @@ appbar:
   auto_mode: Suivre le système
   theme_tooltip: Thème
   rss: Abonnement RSS
+  focus_mode: Mode focus
+  exit_focus: Quitter le mode focus
 
 tags:
   title: Étiquettes
@@ -77,6 +80,10 @@ post:
   min_read: min de lecture
   words: mots
   related: Articles similaires
+  reactions: Reactions
+  reward: Soutenir
+  reward_button: Offrez-moi un cafe
+  resume_reading: Continuer la lecture
 
 sidebar:
   runtime: En ligne depuis
@@ -117,3 +124,13 @@ privacy:
 share:
   copy_success: Lien copié avec succès !
   copy_fail: Échec de la copie, veuillez copier manuellement
+
+announcement:
+  more: En savoir plus
+  close: Fermer l annonce
+
+hot:
+  title: Articles populaires
+  desc: Tries par vues (selon votre historique local)
+  sort_hot: Populaires
+  sort_new: Recents

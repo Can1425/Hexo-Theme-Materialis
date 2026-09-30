@@ -1,4 +1,5 @@
 common:
+  close: 关闭
   home: 首页
   archive: 文章归档
   category: 分类
@@ -60,6 +61,8 @@ appbar:
   auto_mode: 跟随系统
   theme_tooltip: 主题
   rss: RSS 订阅
+  focus_mode: 沉浸阅读
+  exit_focus: 退出沉浸模式
 
 
 tags:
@@ -78,6 +81,10 @@ post:
   min_read: 分钟阅读
   words: 字
   related: 相关文章
+  reactions: 点赞
+  reward: 赞赏
+  reward_button: 请我喝杯咖啡
+  resume_reading: 继续阅读
 
 sidebar:
   runtime: 已运行
@@ -119,3 +126,13 @@ privacy:
 share:
   copy_success: 链接复制成功！
   copy_fail: 复制失败，请手动复制
+
+announcement:
+  more: 了解更多
+  close: 关闭公告
+
+hot:
+  title: 热门文章
+  desc: 按阅读量排序（数据来自你的本地浏览记录）
+  sort_hot: 最热
+  sort_new: 最新

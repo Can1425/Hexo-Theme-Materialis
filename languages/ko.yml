@@ -1,4 +1,5 @@
 common:
+  close: 닫기
   home: 홈
   archive: 아카이브
   category: 카테고리
@@ -60,6 +61,8 @@ appbar:
   auto_mode: 시스템 따르기
   theme_tooltip: 테마
   rss: RSS 구독
+  focus_mode: 집중 모드
+  exit_focus: 집중 모드 종료
 
 tags:
   title: 태그
@@ -77,6 +80,10 @@ post:
   min_read: 분 읽기
   words: 자
   related: 관련 글
+  reactions: 반응
+  reward: 후원
+  reward_button: 커피 한 잔 사주기
+  resume_reading: 이어 읽기
 
 sidebar:
   runtime: 운영 시간
@@ -117,3 +124,13 @@ privacy:
 share:
   copy_success: 링크가 복사되었습니다!
   copy_fail: 복사에 실패했습니다. 수동으로 복사해 주세요
+
+announcement:
+  more: 더 보기
+  close: 공지 닫기
+
+hot:
+  title: 인기 글
+  desc: 조회수 순 (로컬 열람 기록 기반)
+  sort_hot: 인기순
+  sort_new: 최신순

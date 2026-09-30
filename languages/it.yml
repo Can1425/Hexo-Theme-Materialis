@@ -1,4 +1,5 @@
 common:
+  close: Chiudi
   home: Home
   archive: Archivio
   category: Categoria
@@ -60,6 +61,8 @@ appbar:
   auto_mode: Segui il sistema
   theme_tooltip: Tema
   rss: Abbonamento RSS
+  focus_mode: Modalita focus
+  exit_focus: Esci dalla modalita focus
 
 tags:
   title: Tag
@@ -77,6 +80,10 @@ post:
   min_read: min di lettura
   words: parole
   related: Articoli correlati
+  reactions: Reazioni
+  reward: Sostieni
+  reward_button: Offrimi un caffe
+  resume_reading: Riprendi la lettura
 
 sidebar:
   runtime: Online da
@@ -117,3 +124,13 @@ privacy:
 share:
   copy_success: Link copiato con successo!
   copy_fail: Copia fallita, copia manualmente
+
+announcement:
+  more: Scopri di piu
+  close: Chiudi avviso
+
+hot:
+  title: Articoli popolari
+  desc: Ordinati per visualizzazioni (in base alla cronologia locale)
+  sort_hot: Popolari
+  sort_new: Recenti

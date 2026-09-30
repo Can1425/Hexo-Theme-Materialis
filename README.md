@@ -94,6 +94,16 @@ hexo deploy   # 部署到远程
 | ✍️ 字体设置 | 霞鹜文楷 / 钉钉体 / 苹方 | `font` | [配置](docs/features.md#字体设置) |
 | 📌 Footer 定制 | 版权、ICP 备案、自定义徽章 | `footer` | [配置](docs/features.md#footer-页脚) |
 | 📡 RSS 订阅 | 顶栏右上角订阅按钮（桌面 / 移动端） | `rss` | [配置](docs/features.md#rss-订阅) |
+| 📊 浏览统计 | 文章页显示阅读次数（本地 / 不蒜子） | `post_views` | [配置](docs/features.md#文章浏览统计) |
+| ⏱️ 运行时长 | 侧边栏显示建站天数 | `site_runtime` | [配置](docs/features.md#站点运行时长) |
+| 📚 相关文章 | 文章底部同分类 / 标签推荐 | `related_posts` | [配置](docs/features.md#相关文章推荐) |
+| 👍 表情点赞 | 文章底部表情互动，本地记忆 | `post_reactions` | [配置](docs/features.md#文章表情点赞) |
+| ☕ 赞赏 | 文章底部赞赏按钮 + 收款码弹窗 | `reward` | [配置](docs/features.md#赞赏) |
+| 🖥️ 沉浸阅读 | 隐藏浮层，正文专注居中显示 | — | [配置](docs/features.md#沉浸式阅读模式) |
+| 🔖 阅读位置 | 记住滚动位置，一键继续阅读 | `reading_position` | [配置](docs/features.md#阅读位置记忆) |
+| 📢 站点公告 | 可关闭的顶部公告横幅 | `announcement` | [配置](docs/features.md#站点公告栏) |
+| 🔥 热门文章 | 自动生成 /hot/ 排行页面 | `hot_page` | [配置](docs/features.md#热门文章页) |
+| 📱 PWA | 离线访问 + 安装到桌面 | `pwa` | [配置](docs/features.md#pwa-离线支持) |
 
 ## 🤝 贡献
 

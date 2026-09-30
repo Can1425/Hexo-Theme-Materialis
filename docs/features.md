@@ -75,8 +75,161 @@ related_posts:
 
 ---
 
-## 音乐球
+---
 
+## 文章表情点赞
+
+文章底部展示一排表情按钮,读者可点击表达态度,选择与计数保存在浏览器本地。
+
+```yaml
+post_reactions:
+  enable: true   # 是否启用
+  emojis:        # 表情列表,支持字符串或 {emoji, label} 对象
+    - "👍"
+    - "❤️"
+    - "🎉"
+    - "😄"
+    - "🤔"
+```
+
+> 💡 每个读者只能选择一个表情,再次点击可取消;计数基于 localStorage,仅本人可见。
+
+---
+
+## 赞赏
+
+文章底部提供赞赏按钮,点击弹出收款码弹窗。
+
+```yaml
+reward:
+  enable: false                      # 是否启用
+  button_text: "请我喝杯咖啡"         # 按钮文字
+  tip: "如果这篇文章对你有帮助,欢迎打赏支持一下~"   # 弹窗说明
+  items:                             # 收款码列表
+    - name: "微信"
+      image: "/images/reward-wechat.png"    # 图片放在 source/images/ 下
+      desc: "扫码请我喝咖啡"
+    - name: "支付宝"
+      image: "/images/reward-alipay.png"
+      desc: "感谢支持"
+```
+
+---
+
+## 沉浸式阅读模式
+
+文章页顶栏提供「沉浸阅读」按钮,隐藏侧边栏、顶栏、目录、页脚等元素,让正文居中专注显示。
+
+- 入口:文章页顶栏工具栏(与「文章导航」「复制链接」并列)
+- 退出:再次点击按钮、点击右上角悬浮退出按钮,或按 `Esc`
+- 状态会记忆,下次打开文章页保持上次选择
+
+> 💡 沉浸模式下隐藏了顶栏,因此右上角会出现一个悬浮的退出按钮。
+
+---
+
+## 阅读位置记忆
+
+自动记录每篇文章的滚动位置,下次访问时可一键回到上次读到的地方。
+
+```yaml
+reading_position:
+  enable: true       # 是否启用
+  auto_scroll: false # true 自动跳回上次位置 / false 显示「继续阅读」按钮
+```
+
+| 模式 | 说明 |
+|---|---|
+| `auto_scroll: false` | 右下角显示「继续阅读」悬浮按钮,由读者决定是否跳转(推荐) |
+| `auto_scroll: true` | 进入文章后自动滚动到上次位置 |
+
+> 💡 数据保存在浏览器本地,不同设备/浏览器互不影响;回到文章顶部会自动清除记录。
+
+---
+
+## 站点公告栏
+
+在页面顶部显示一条可关闭的公告横幅,适合发布站点通知。
+
+```yaml
+announcement:
+  enable: false        # 是否启用
+  content: "欢迎访问本站,这里有最新的文章与技术分享。"
+  link: ""             # 可选,链接地址
+  link_text: "了解更多" # 链接文字
+  icon: campaign       # Material 图标名
+  type: info           # info / warning / success(三种配色)
+  id: "notice-1"       # 公告标识
+  expire: ""           # 过期日期 YYYY-MM-DD,留空永久有效
+```
+
+**要点：**
+
+- 读者点击关闭后通过 localStorage 记住,**修改 `id` 可让公告重新弹出**(适合发布新公告时)
+- `expire` 到指定日期后自动隐藏(由生成时判断)
+- `content` 支持 HTML
+
+---
+
+## 热门文章页
+
+自动生成 `/hot/` 页面,按阅读量排序展示文章,支持「最热 / 最新」切换。
+
+```yaml
+hot_page:
+  enable: true          # 是否生成热门文章页
+  title: "热门文章"      # 页面标题
+```
+
+> ⚠️ 阅读量统计基于读者浏览器的 localStorage(见 [文章浏览统计](#文章浏览统计)),因此「最热」排序反映的是**当前读者自己的浏览记录**;浏览量相同时按发布时间倒序。若需要全站真实热度,需接入后端统计服务。
+
+**添加到导航**:在 `nav` 中增加一项即可:
+
+```yaml
+nav:
+  - name: "热门"
+    icon: "local_fire_department"
+    url: "/hot/"
+```
+
+---
+
+## PWA 离线支持
+
+让站点可安装到桌面 / 手机主屏幕,并支持离线访问已缓存的页面。
+
+```yaml
+pwa:
+  enable: false            # 是否启用
+  name: "Materialis Blog"  # 应用名称
+  short_name: "Materialis" # 短名称(桌面图标文字)
+  description: "基于 Hexo 与 Material Design 3 的博客"
+  theme_color: "#8f4c38"   # 主题色(影响状态栏 / 启动画面)
+  background_color: "#ffffff"
+  display: standalone      # standalone / fullscreen / minimal-ui / browser
+  version: "v1"            # 缓存版本号,更新站点后修改可强制刷新缓存
+  icons:                   # 应用图标(建议提供 192 与 512)
+    - src: "/images/icon-192.png"
+      sizes: "192x192"
+      type: "image/png"
+    - src: "/images/icon-512.png"
+      sizes: "512x512"
+      type: "image/png"
+  precache: []             # 额外预缓存资源(相对站点根路径)
+```
+
+**工作原理：**
+
+- 生成 `manifest.json`(应用信息)与 `sw.js`(Service Worker)
+- 安装时预缓存核心 CSS / JS
+- 导航请求**网络优先**(离线时回退缓存),静态资源**缓存优先**
+- 更新站点内容后,修改 `version` 会让客户端拉取新缓存
+
+> ⚠️ Service Worker 仅在 **HTTPS** 或 `localhost` 下生效,`file://` 与普通 HTTP 域名下不会注册。
+
+---
+
+## 音乐球
 右下角的悬浮音乐球，基于网易云音乐。
 
 ```yaml
