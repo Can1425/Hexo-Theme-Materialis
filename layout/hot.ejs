@@ -1,0 +1,394 @@
+<style>
+/* ===== 热门文章页(Material Design 3 Expressive) ===== */
+.hot-page {
+    position: relative;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 20px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.hot-page s-card {
+    --s-elevation-level1: none !important;
+    --s-elevation-level2: none !important;
+    --s-elevation-level3: none !important;
+    --s-elevation-level4: none !important;
+    --s-elevation-level5: none !important;
+    box-shadow: none !important;
+}
+
+.hot-page > s-card {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* 头部 */
+.hot-header {
+    position: relative;
+    overflow: hidden;
+    border-radius: 32px !important;
+    padding: 48px 40px 40px;
+    text-align: center;
+    background: linear-gradient(135deg,
+        var(--s-color-primary-container) 0%,
+        var(--s-color-tertiary-container) 100%) !important;
+    color: var(--s-color-on-primary-container);
+}
+
+.hot-header__deco {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    font-size: 88px;
+    opacity: 0.16;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+.hot-header__title {
+    position: relative;
+    margin: 0 0 8px;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-family: 'banner', var(--materialis-font-family, inherit);
+}
+
+.hot-header__desc {
+    position: relative;
+    max-width: 52ch;
+    margin: 0 auto;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    opacity: 0.82;
+}
+
+/* 工具栏 */
+.hot-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.hot-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 6px 18px;
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 55%, transparent);
+    border-radius: 999px;
+    background: var(--s-color-surface-container);
+    color: var(--s-color-on-surface-variant);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 550;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.hot-tab:hover {
+    transform: translateY(-2px);
+    background: var(--s-color-surface-container-high);
+}
+
+.hot-tab.is-active {
+    background: var(--s-color-primary-container);
+    color: var(--s-color-on-primary-container);
+    border-color: color-mix(in srgb, var(--s-color-primary) 40%, transparent);
+}
+
+.hot-tab material-icon {
+    font-size: 1.05rem;
+}
+
+/* 列表卡片 */
+.hot-list-card {
+    border-radius: 28px !important;
+    overflow: hidden;
+    background: var(--s-color-surface-container) !important;
+    color: var(--s-color-on-surface);
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 55%, transparent);
+}
+
+.hot-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.hot-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 28px;
+    text-decoration: none;
+    color: inherit;
+    border-bottom: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 45%, transparent);
+    transition: background-color 0.3s ease, transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hot-item:last-child {
+    border-bottom: none;
+}
+
+.hot-item:hover {
+    background: color-mix(in srgb, var(--s-color-surface-container-highest) 60%, transparent);
+    transform: translateX(4px);
+}
+
+.hot-rank {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: var(--s-color-surface-container-high);
+    color: var(--s-color-on-surface-variant);
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.hot-item:nth-child(1) .hot-rank {
+    background: var(--s-color-primary-container);
+    color: var(--s-color-on-primary-container);
+}
+
+.hot-item:nth-child(2) .hot-rank {
+    background: var(--s-color-secondary-container);
+    color: var(--s-color-on-secondary-container);
+}
+
+.hot-item:nth-child(3) .hot-rank {
+    background: var(--s-color-tertiary-container);
+    color: var(--s-color-on-tertiary-container);
+}
+
+.hot-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.hot-title {
+    font-size: 0.98rem;
+    font-weight: 550;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.hot-item:hover .hot-title {
+    color: var(--s-color-primary);
+}
+
+.hot-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.78rem;
+    opacity: 0.72;
+}
+
+.hot-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+.hot-meta material-icon {
+    font-size: 0.9rem;
+}
+
+.hot-views {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--s-color-surface-container-high);
+    color: var(--s-color-on-surface-variant);
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.hot-views material-icon {
+    font-size: 0.9rem;
+    color: var(--s-color-primary);
+}
+
+.hot-empty {
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--s-color-on-surface-variant);
+    opacity: 0.75;
+}
+
+@media (max-width: 768px) {
+    .hot-page {
+        padding: 24px 16px 48px;
+        gap: 18px;
+    }
+
+    .hot-header {
+        padding: 36px 24px 30px;
+        border-radius: 26px !important;
+    }
+
+    .hot-header__title {
+        font-size: 1.85rem;
+    }
+
+    .hot-item {
+        padding: 14px 18px;
+        gap: 12px;
+    }
+
+    .hot-rank {
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hot-title {
+        font-size: 0.92rem;
+    }
+
+    .hot-view {
+        display: none;
+    }
+}
+</style>
+
+<div class="hot-page">
+    <s-card readonly class="hot-header">
+        <material-icon class="hot-header__deco" name="local_fire_department"></material-icon>
+        <h1 class="hot-header__title"><%= __('hot.title') %></h1>
+        <p class="hot-header__desc"><%= __('hot.desc') %></p>
+    </s-card>
+
+    <div class="hot-toolbar" role="tablist">
+        <button type="button" class="hot-tab is-active" data-hot-sort="hot" role="tab" aria-selected="true">
+            <material-icon name="whatshot"></material-icon>
+            <%= __('hot.sort_hot') %>
+        </button>
+        <button type="button" class="hot-tab" data-hot-sort="new" role="tab" aria-selected="false">
+            <material-icon name="schedule"></material-icon>
+            <%= __('hot.sort_new') %>
+        </button>
+    </div>
+
+    <s-card readonly class="hot-list-card">
+        <div class="hot-list" id="hot-list">
+            <% site.posts.sort('-date').each(function(post, index) { %>
+                <a class="hot-item" href="<%= url_for(post.path) %>"
+                   data-post-path="<%= post.path %>"
+                   data-post-time="<%= post.date.valueOf() %>">
+                    <span class="hot-rank"><%= index + 1 %></span>
+                    <div class="hot-info">
+                        <div class="hot-title"><%= post.title %></div>
+                        <div class="hot-meta">
+                            <span>
+                                <material-icon name="calendar_today"></material-icon>
+                                <%= post.date.format('YYYY-MM-DD') %>
+                            </span>
+                            <% if (post.categories && post.categories.length) { %>
+                                <span>
+                                    <material-icon name="folder"></material-icon>
+                                    <%= post.categories.data[0].name %>
+                                </span>
+                            <% } %>
+                        </div>
+                    </div>
+                    <span class="hot-views">
+                        <material-icon name="visibility"></material-icon>
+                        <span data-hot-views>0</span>
+                    </span>
+                </a>
+            <% }); %>
+        </div>
+    </s-card>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    var list = document.getElementById('hot-list');
+    if (!list) return;
+
+    var items = Array.prototype.slice.call(list.querySelectorAll('.hot-item'));
+    if (items.length === 0) return;
+
+    // 读取本地浏览量记录(由 post-views.js 以文章 path 为键写入)
+    var VIEW_KEY = 'materialis-post-views';
+    var views = {};
+    try {
+        views = JSON.parse(localStorage.getItem(VIEW_KEY)) || {};
+    } catch (error) {
+        views = {};
+    }
+
+    // 为每篇文章读取浏览量
+    items.forEach(function (item) {
+        var path = item.getAttribute('data-post-path') || '';
+        var count = Number(views[path]) || 0;
+        item.__views = count;
+        item.__time = Number(item.getAttribute('data-post-time')) || 0;
+        var viewEl = item.querySelector('[data-hot-views]');
+        if (viewEl) viewEl.textContent = String(count);
+    });
+
+    var tabs = document.querySelectorAll('[data-hot-sort]');
+
+    function render(sort) {
+        var sorted = items.slice();
+        if (sort === 'hot') {
+            sorted.sort(function (a, b) {
+                if (b.__views !== a.__views) return b.__views - a.__views;
+                return b.__time - a.__time; // 浏览量相同按时间倒序
+            });
+        } else {
+            sorted.sort(function (a, b) { return b.__time - a.__time; });
+        }
+
+        sorted.forEach(function (item, index) {
+            var rank = item.querySelector('.hot-rank');
+            if (rank) rank.textContent = String(index + 1);
+            list.appendChild(item);
+        });
+    }
+
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            var sort = tab.getAttribute('data-hot-sort');
+            tabs.forEach(function (t) {
+                var active = t === tab;
+                t.classList.toggle('is-active', active);
+                t.setAttribute('aria-selected', String(active));
+            });
+            render(sort);
+        });
+    });
+
+    // 默认按最热排序
+    render('hot');
+})();
+</script>

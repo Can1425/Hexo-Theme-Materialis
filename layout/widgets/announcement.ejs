@@ -1,0 +1,70 @@
+<%
+/* ===== 站点公告栏 =====
+ * 配置:announcement.enable / content / link / link_text / id / expire / type */
+const _ann = theme.announcement || {};
+const _annId = _ann.id || String(_ann.content || '').slice(0, 24);
+const _annType = ['info', 'warning', 'success'].indexOf(_ann.type) > -1 ? _ann.type : 'info';
+
+// 过期检查(expire 支持 YYYY-MM-DD)
+let _annExpired = false;
+if (_ann.expire) {
+    const _exp = new Date(String(_ann.expire).replace(/\//g, '-'));
+    if (!isNaN(_exp.getTime())) {
+        const _today = new Date();
+        _exp.setHours(23, 59, 59, 999);
+        _annExpired = _today.getTime() > _exp.getTime();
+    }
+}
+%>
+
+<% if (!_annExpired && (_ann.content || _ann.link)) { %>
+<div class="site-announcement site-announcement--<%= _annType %>"
+     id="site-announcement"
+     data-announcement-id="<%= _annId %>"
+     role="status">
+    <material-icon class="site-announcement__icon" name="<%= _ann.icon || 'campaign' %>"></material-icon>
+    <div class="site-announcement__content">
+        <%- _ann.content || '' %>
+        <% if (_ann.link) { %>
+            <a class="site-announcement__link" href="<%= url_for(_ann.link) %>"
+               <% if (/^(?:[a-z]+:)?\/\//i.test(_ann.link)) { %>target="_blank" rel="noopener noreferrer"<% } %>>
+                <%= _ann.link_text || __('announcement.more') %>
+            </a>
+        <% } %>
+    </div>
+    <button type="button" class="site-announcement__close" id="announcement-close"
+            aria-label="<%= __('announcement.close') %>">
+        <material-icon name="close"></material-icon>
+    </button>
+</div>
+
+<script>
+(function () {
+    var bar = document.getElementById('site-announcement');
+    if (!bar) return;
+    var key = 'materialis-announcement-dismissed:' + bar.getAttribute('data-announcement-id');
+
+    var dismissed = false;
+    try { dismissed = localStorage.getItem(key) === '1'; } catch (error) {}
+
+    if (dismissed) {
+        bar.remove();
+        return;
+    }
+
+    // 入场
+    requestAnimationFrame(function () { bar.classList.add('is-visible'); });
+
+    var closeBtn = document.getElementById('announcement-close');
+    if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+            bar.classList.remove('is-visible');
+            try { localStorage.setItem(key, '1'); } catch (error) {}
+            bar.addEventListener('transitionend', function () { bar.remove(); }, { once: true });
+            // 兜底移除
+            setTimeout(function () { if (bar.parentNode) bar.remove(); }, 600);
+        });
+    }
+})();
+</script>
+<% } %>
