@@ -6,10 +6,35 @@ comment:
   service: disqus  # 可选: twikoo, waline, giscus, disqus
 twikoo:
   envId: your_server_url # 腾讯云环境ID,vercel填写域名
+  region:  # 腾讯云环境需要填写(如 ap-guangzhou),Vercel 留空
   lang: zh-CN # 语言，支持 'zh-CN', 'en'
+  style: true # 是否启用 MD3E 风格样式覆盖
+  placeholder: 说点什么吧…  # 评论框占位文字
+  pageSize: 10 # 每页评论数
+  meta: [nick, mail, link] # 显示的表单字段: nick / mail / link
+  requiredMeta: [nick] # 必填字段: nick / mail / link
+  enableEmoji: true # 是否启用 OwO 表情面板
+  enableLightbox: true # 是否启用图片灯箱
+  enableQQAvatar: true # 是否使用 QQ 头像(需邮箱为 QQ 邮箱)
+  visitorCount: true # 是否显示访问量
+  commentCount: true # 是否显示评论数
+  hideAdmin: false # 是否隐藏管理按钮
+  # onCommentLoaded: | # 评论加载完成后的自定义逻辑(可选)
+  #   console.log('评论已加载');
 waline:
   serverURL: your_server_url # 填写你的 Waline 服务器地址
   lang: zh-CN # 语言，支持 'zh-CN', 'en'
+  style: true # 是否启用 MD3E 风格样式覆盖
+  login: enable # 登录模式: enable / disable / force
+  pageSize: 10 # 每页评论数
+  meta: [nick, mail, link] # 显示的表单字段
+  requiredMeta: [nick] # 必填字段
+  imageUploader: false # 是否启用图片上传
+  search: false # 是否启用评论搜索
+  reaction: false # 是否启用文章反应
+  commentSorting: latest # 排序方式: latest / oldest / hottest
+  # emoji: # 自定义表情包(可选)
+  #   - https://unpkg.com/@waline/emojis@1.2.0/weibo
 giscus:
   repo: your_repo # 你的 GitHub 仓库，格式为 username/repo
   repoId: your_repo_id # 你的 GitHub 仓库ID
@@ -20,6 +45,7 @@ giscus:
   emitMetadata: false # 是否发送元数据
   inputPosition: bottom # 输入框位置，支持 'top', 'bottom'
   lang: zh-CN # 语言，支持 'zh-CN', 'en'
+  theme:  # 留空则自动跟随主题亮暗切换;也可固定为 light / dark / preferred_color_scheme
 disqus:
   shortname: your_shortname # 你的 Disqus shortname
   url:  # 可选，自定义页面 URL，默认使用 page.permalink

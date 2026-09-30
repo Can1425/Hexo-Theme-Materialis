@@ -1,15 +1,95 @@
-<script src="https://giscus.app/client.js"
-    data-repo="<%= config.giscus.repo %>"
-    data-repo-id="<%= config.giscus.repoId %>"
-    data-category="<%= config.giscus.category %>"
-    data-category-id="<%= config.giscus.categoryId %>"
-    data-mapping="<%= config.giscus.mapping %>"
-    data-strict="0"
-    data-reactions-enabled="<%= config.giscus.reactionsEnabled ? 1 : 0 %>"
-    data-emit-metadata="<%= config.giscus.emitMetadata ? 1 : 0 %>"
-    data-input-position="<%= config.giscus.inputPosition %>"
-    data-theme="preferred_color_scheme"
-    data-lang="<%= config.giscus.lang %>"
-    crossorigin="anonymous"
-    async>
+<%
+/* giscus 评论:优先读取主题配置,兼容根配置 */
+const _giscus = (theme.giscus && theme.giscus.repo) ? theme.giscus : (config.giscus || {});
+%>
+<% if (_giscus && _giscus.repo) { %>
+<div class="giscus-wrap">
+    <script src="https://giscus.app/client.js"
+        data-repo="<%= _giscus.repo %>"
+        data-repo-id="<%= _giscus.repoId %>"
+        data-category="<%= _giscus.category %>"
+        data-category-id="<%= _giscus.categoryId %>"
+        data-mapping="<%= _giscus.mapping || 'pathname' %>"
+        data-strict="0"
+        data-reactions-enabled="<%= _giscus.reactionsEnabled === false ? 0 : 1 %>"
+        data-emit-metadata="<%= _giscus.emitMetadata ? 1 : 0 %>"
+        data-input-position="<%= _giscus.inputPosition || 'bottom' %>"
+        data-theme="<%= _giscus.theme || 'preferred_color_scheme' %>"
+        data-lang="<%= _giscus.lang || 'zh-CN' %>"
+        crossorigin="anonymous"
+        async>
+    </script>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    var CONFIG_THEME = '<%= _giscus.theme || '' %>';
+
+    // 解析当前应使用的 giscus 主题
+    function resolveTheme() {
+        if (CONFIG_THEME) return null; // 用户自定义了固定主题,不做同步
+        var mode = 'auto';
+        try { mode = localStorage.getItem('displayMode') || 'auto'; } catch (error) {}
+        if (mode === 'auto') {
+            mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        return mode === 'dark' ? 'dark' : 'light';
+    }
+
+    // 向 giscus iframe 发送主题更新
+    function applyTheme(theme) {
+        if (!theme) return;
+        var iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe || !iframe.contentWindow) return;
+        iframe.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: theme } } },
+            'https://giscus.app'
+        );
+    }
+
+    // 主题切换时同步
+    document.addEventListener('materialis:themechange', function (event) {
+        var mode = event.detail && event.detail.mode;
+        if (!mode) return;
+        if (mode === 'auto') {
+            mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        applyTheme(mode === 'dark' ? 'dark' : 'light');
+    });
+
+    // 系统主题变化时(跟随系统模式)
+    if (window.matchMedia) {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        var onSystemChange = function () {
+            var mode = 'auto';
+            try { mode = localStorage.getItem('displayMode') || 'auto'; } catch (error) {}
+            if (mode === 'auto') applyTheme(resolveTheme());
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onSystemChange);
+        else if (mq.addListener) mq.addListener(onSystemChange);
+    }
+
+    // giscus 加载完成后同步一次当前主题
+    window.addEventListener('message', function (event) {
+        if (event.origin !== 'https://giscus.app') return;
+        if (!event.data || !event.data.giscus) return;
+        applyTheme(resolveTheme());
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () { applyTheme(resolveTheme()); }, 800);
+    });
+    document.addEventListener('materialis:commentsloaded', function () {
+        applyTheme(resolveTheme());
+    });
+})();
 </script>
+<% } else { %>
+<div class="comment-container" style="text-align: center; padding: 2rem;">
+    <materialis-typography variant="body2" style="color: var(--s-color-on-surface-variant);">
+        Giscus 评论系统未正确配置，请检查您的设置。
+    </materialis-typography>
+</div>
+<% } %>

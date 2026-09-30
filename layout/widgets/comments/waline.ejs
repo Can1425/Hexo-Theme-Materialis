@@ -1,8 +1,10 @@
-<!-- 样式文件 -->
-<link
-  rel="stylesheet"
-  href="https://unpkg.com/@waline/client@v3/dist/waline.css"
-/>
+<% if (theme.waline && theme.waline.serverURL) { %>
+<!-- Waline 基础样式 -->
+<link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" />
+<% if (!theme.waline.style || theme.waline.style !== false) { %>
+<!-- MD3E 风格覆盖(需在官方样式之后加载) -->
+<link rel="stylesheet" href="<%= url_for('/css/widgets/comments/waline-md3e.css') %>">
+<% } %>
 <!-- 评论容器 -->
 <div id="waline"></div>
 <!-- 脚本文件 -->
@@ -11,7 +13,33 @@
 
   init({
     el: '#waline',
-    serverURL: '<%= config.waline.serverURL %>',
-    lang: '<%= config.waline.lang %>'
+    serverURL: '<%= theme.waline.serverURL %>',
+    lang: '<%= theme.waline.lang || "zh-CN" %>',
+    <% if (theme.waline.emoji && theme.waline.emoji.length) { %>emoji: <%- JSON.stringify(theme.waline.emoji) %>,<% } %>
+    <% if (theme.waline.meta && theme.waline.meta.length) { %>meta: <%- JSON.stringify(theme.waline.meta) %>,<% } %>
+    <% if (theme.waline.requiredMeta && theme.waline.requiredMeta.length) { %>requiredMeta: <%- JSON.stringify(theme.waline.requiredMeta) %>,<% } %>
+    <% if (theme.waline.login) { %>login: '<%= theme.waline.login %>',<% } %>
+    <% if (theme.waline.pageSize) { %>pageSize: <%= theme.waline.pageSize %>,<% } %>
+    <% if (theme.waline.imageUploader !== undefined) { %>imageUploader: <%= theme.waline.imageUploader === true ? 'true' : 'false' %>,<% } %>
+    <% if (theme.waline.search !== undefined) { %>search: <%= theme.waline.search === true ? 'true' : 'false' %>,<% } %>
+    <% if (theme.waline.reaction !== undefined) { %>reaction: <%= theme.waline.reaction === true ? 'true' : 'false' %>,<% } %>
+    <% if (theme.waline.commentSorting) { %>commentSorting: '<%= theme.waline.commentSorting %>',<% } %>
+    dark: false,
+    on: {
+      mounted: function () {
+        document.dispatchEvent(new CustomEvent('materialis:commentsloaded', { detail: { service: 'waline' } }));
+      }
+    }
   });
 </script>
+<script>
+window.COMMENTS_ENHANCE_CONFIG = { service: 'waline' };
+</script>
+<script defer src="<%= url_for('/js/widgets/comments-enhance.js') %>"></script>
+<% } else { %>
+<div class="comment-container" style="text-align: center; padding: 2rem;">
+    <materialis-typography variant="body2" style="color: var(--s-color-on-surface-variant);">
+        Waline 评论系统未正确配置，请检查您的设置。
+    </materialis-typography>
+</div>
+<% } %>

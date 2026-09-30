@@ -1,0 +1,420 @@
+/* ============================================================
+ * Waline 评论区 —— Material Design 3 Expressive 风格覆盖
+ * 一方面注入 Waline 官方 CSS 变量,另一方面覆盖其关键类,
+ * 使评论区与主题配色 / 圆角 / 动效统一,并自动适配亮暗模式。
+ * ============================================================ */
+
+#waline {
+    /* ===== 注入 Waline 官方变量(映射到主题色) ===== */
+    --waline-theme-color: var(--s-color-primary);
+    --waline-active-color: var(--s-color-primary);
+    --waline-color: var(--s-color-on-surface);
+    --waline-bg-color: var(--s-color-surface-container);
+    --waline-bg-color-light: var(--s-color-surface-container-high);
+    --waline-bg-color-hover: var(--s-color-surface-container-highest);
+    --waline-border-color: color-mix(in srgb, var(--s-color-outline-variant) 55%, transparent);
+    --waline-disable-bg-color: var(--s-color-surface-container-high);
+    --waline-disable-color: var(--s-color-on-surface-variant);
+    --waline-info-bg-color: var(--s-color-secondary-container);
+    --waline-info-color: var(--s-color-on-secondary-container);
+    --waline-border: 1px solid var(--waline-border-color);
+    --waline-box-shadow: none;
+
+    color: var(--s-color-on-surface);
+    font-family: var(--materialis-font-family, inherit);
+    font-size: 0.92rem;
+    line-height: 1.65;
+}
+
+/* ===== 面板 / 头部 ===== */
+#waline .wl-panel {
+    margin: 0;
+    padding: 18px;
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 52%, transparent);
+    border-radius: 24px;
+    background: var(--s-color-surface-container);
+    box-shadow: none;
+}
+
+#waline .wl-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: -4px 0 12px;
+    padding: 0;
+    border: none;
+}
+
+#waline .wl-header-item {
+    flex: 1 1 180px;
+    min-width: 0;
+    border: none;
+    border-radius: 0;
+}
+
+/* ===== 输入框:MD3 filled text field ===== */
+#waline .wl-input,
+#waline .wl-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 62%, transparent);
+    border-radius: 999px;
+    background: var(--s-color-surface-container-high);
+    color: var(--s-color-on-surface);
+    font-family: inherit;
+    font-size: 0.88rem;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+#waline .wl-input {
+    height: 44px;
+    padding: 0 16px;
+}
+
+#waline .wl-textarea {
+    min-height: 96px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    line-height: 1.65;
+    resize: vertical;
+}
+
+#waline .wl-input:focus,
+#waline .wl-textarea:focus {
+    border-color: var(--s-color-primary);
+    background: var(--s-color-surface-container-highest);
+    outline: none;
+}
+
+#waline .wl-input::placeholder,
+#waline .wl-textarea::placeholder {
+    color: var(--s-color-on-surface-variant);
+    opacity: 0.7;
+}
+
+/* 编辑区容器 */
+#waline .wl-editor {
+    border: none;
+    border-radius: 18px;
+    background: transparent;
+}
+
+/* ===== 按钮 ===== */
+#waline .wl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 999px;
+    background: var(--s-color-secondary-container);
+    color: var(--s-color-on-secondary-container);
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    box-shadow: none;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 0.25s ease, opacity 0.25s ease;
+}
+
+#waline .wl-btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.92;
+}
+
+#waline .wl-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+#waline .wl-btn.primary {
+    background: var(--s-color-primary);
+    color: var(--s-color-on-primary);
+}
+
+#waline .wl-btn:disabled {
+    background: var(--s-color-surface-container-high);
+    color: var(--s-color-on-surface-variant);
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 操作行 */
+#waline .wl-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+}
+
+#waline .wl-comment-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* ===== 评论列表 ===== */
+#waline .wl-comment {
+    position: relative;
+    margin: 0 0 12px;
+    padding: 16px 18px;
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 52%, transparent);
+    border-radius: 24px;
+    background: var(--s-color-surface-container);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+#waline .wl-comment:hover {
+    background: var(--s-color-surface-container-high);
+    border-color: color-mix(in srgb, var(--s-color-primary) 28%, transparent);
+}
+
+/* 卡片内第一层不再重复边框(新版 Waline 直接在卡片内渲染) */
+#waline .wl-comment .wl-comment {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: var(--s-color-surface-container-low);
+}
+
+/* 头像 */
+#waline .wl-avatar,
+#waline .wl-avatar img {
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 45%, transparent);
+    background: var(--s-color-primary-container);
+}
+
+#waline .wl-avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#waline .wl-comment:hover .wl-avatar {
+    transform: scale(1.06);
+}
+
+/* 昵称 / 时间 */
+#waline .wl-nick {
+    color: var(--s-color-on-surface);
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+#waline a.wl-nick:hover {
+    color: var(--s-color-primary);
+}
+
+#waline .wl-time,
+#waline .wl-meta {
+    color: var(--s-color-on-surface-variant);
+    font-size: 0.76rem;
+    opacity: 0.85;
+}
+
+/* 徽章(博主 / 标签) */
+#waline .wl-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border: none;
+    border-radius: 999px;
+    background: var(--s-color-primary-container);
+    color: var(--s-color-on-primary-container);
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+/* 正文 */
+#waline .wl-content {
+    margin: 0;
+    color: var(--s-color-on-surface);
+    font-size: 0.92rem;
+    line-height: 1.72;
+    overflow-wrap: anywhere;
+}
+
+#waline .wl-content a {
+    color: var(--s-color-primary);
+    text-decoration: none;
+    border-bottom: 1px dashed color-mix(in srgb, var(--s-color-primary) 55%, transparent);
+}
+
+#waline .wl-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    display: block;
+    margin: 8px 0;
+}
+
+#waline .wl-content code {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--s-color-surface-container-highest);
+    font-family: var(--materialis-font-family-mono, monospace);
+    font-size: 0.86em;
+}
+
+#waline .wl-content pre {
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: var(--s-color-surface-container-highest);
+    overflow-x: auto;
+}
+
+#waline .wl-content blockquote {
+    margin: 8px 0;
+    padding: 8px 14px;
+    border-left: 3px solid var(--s-color-primary);
+    border-radius: 0 12px 12px 0;
+    background: color-mix(in srgb, var(--s-color-surface-container-highest) 70%, transparent);
+    color: var(--s-color-on-surface-variant);
+}
+
+/* 操作图标(点赞 / 回复等) */
+#waline .wl-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--s-color-on-surface-variant);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+#waline .wl-action:hover {
+    background: color-mix(in srgb, var(--s-color-primary) 12%, transparent);
+    color: var(--s-color-primary);
+    transform: translateY(-1px);
+}
+
+#waline .wl-action svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+}
+
+/* ===== 表情 / 图片选择器 ===== */
+#waline .wl-emoji-popup,
+#waline .wl-image-popup {
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 55%, transparent);
+    border-radius: 18px;
+    background: var(--s-color-surface-container-high);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+#waline .wl-emoji-popup .wl-tab-wrapper,
+#waline .wl-image-popup .wl-tab-wrapper {
+    background: var(--s-color-surface-container);
+    border-bottom: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 45%, transparent);
+}
+
+#waline .wl-emoji,
+#waline .wl-image {
+    border-radius: 10px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#waline .wl-emoji:hover,
+#waline .wl-image:hover {
+    background: color-mix(in srgb, var(--s-color-primary) 12%, transparent);
+    transform: scale(1.12);
+}
+
+/* ===== 各类提示 / 空状态 / 加载 ===== */
+#waline .wl-empty,
+#waline .wl-loading,
+#waline .wl-power {
+    color: var(--s-color-on-surface-variant);
+    font-size: 0.82rem;
+    opacity: 0.85;
+}
+
+#waline .wl-power a {
+    color: var(--s-color-primary);
+    text-decoration: none;
+}
+
+#waline .wl-info {
+    border: none;
+    border-radius: 999px;
+    background: var(--s-color-secondary-container);
+    color: var(--s-color-on-secondary-container);
+    font-size: 0.78rem;
+}
+
+/* 计数 */
+#waline .wl-count {
+    color: var(--s-color-on-surface-variant);
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 反应(reaction) */
+#waline .wl-reaction {
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 55%, transparent);
+    border-radius: 999px;
+    background: var(--s-color-surface-container);
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+#waline .wl-reaction:hover {
+    background: var(--s-color-surface-container-high);
+    transform: translateY(-2px);
+}
+
+#waline .wl-reaction.active {
+    background: var(--s-color-primary-container);
+    border-color: color-mix(in srgb, var(--s-color-primary) 45%, transparent);
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 600px) {
+    #waline {
+        font-size: 0.88rem;
+    }
+
+    #waline .wl-panel {
+        padding: 14px;
+        border-radius: 18px;
+    }
+
+    #waline .wl-comment {
+        padding: 13px 14px;
+        border-radius: 18px;
+    }
+
+    #waline .wl-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    #waline .wl-header-item {
+        flex: 1 1 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #waline .wl-comment,
+    #waline .wl-avatar,
+    #waline .wl-action,
+    #waline .wl-btn,
+    #waline .wl-emoji,
+    #waline .wl-image,
+    #waline .wl-reaction {
+        transition: none !important;
+        transform: none !important;
+    }
+}

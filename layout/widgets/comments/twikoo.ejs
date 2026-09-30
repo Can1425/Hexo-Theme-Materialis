@@ -1,19 +1,40 @@
 <% if (theme.twikoo && theme.twikoo.envId) { %>
+<% if (!theme.twikoo.style || theme.twikoo.style !== false) { %>
+<link rel="stylesheet" href="<%= url_for('/css/widgets/comments/twikoo-md3e.css') %>">
+<% } %>
 <div id="tcomment"></div>
 <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.min.js"></script>
 <script>
 twikoo.init({
   envId: '<%= theme.twikoo.envId %>',
   el: '#tcomment',
-  // region: 'ap-guangzhou', // 腾讯云环境时需要，Vercel 不需要
+  <% if (theme.twikoo.region) { %>region: '<%= theme.twikoo.region %>',<% } %>
   path: location.pathname,
-  lang: '<%= theme.twikoo.lang || "zh-CN" %>'
+  lang: '<%= theme.twikoo.lang || "zh-CN" %>',
+  <% if (theme.twikoo.placeholder) { %>placeholder: '<%= theme.twikoo.placeholder %>',<% } %>
+  <% if (theme.twikoo.meta && theme.twikoo.meta.length) { %>meta: <%- JSON.stringify(theme.twikoo.meta) %>,<% } %>
+  <% if (theme.twikoo.requiredMeta && theme.twikoo.requiredMeta.length) { %>requiredMeta: <%- JSON.stringify(theme.twikoo.requiredMeta) %>,<% } %>
+  <% if (theme.twikoo.pageSize) { %>pageSize: <%= theme.twikoo.pageSize %>,<% } %>
+  <% if (theme.twikoo.visitorCount === false) { %>visitorCount: false,<% } %>
+  <% if (theme.twikoo.commentCount === false) { %>commentCount: false,<% } %>
+  <% if (theme.twikoo.enableQQAvatar) { %>enableQQAvatar: true,<% } %>
+  <% if (theme.twikoo.hideAdmin) { %>hideAdmin: true,<% } %>
+  <% if (theme.twikoo.enableEmoji !== undefined) { %>enableEmoji: <%= theme.twikoo.enableEmoji === true ? 'true' : 'false' %>,<% } %>
+  <% if (theme.twikoo.enableLightbox !== undefined) { %>enableLightbox: <%= theme.twikoo.enableLightbox === true ? 'true' : 'false' %>,<% } %>
+  onCommentLoaded: function () {
+    <% if (theme.twikoo.onCommentLoaded) { %><%- theme.twikoo.onCommentLoaded %><% } %>
+    document.dispatchEvent(new CustomEvent('materialis:commentsloaded', { detail: { service: 'twikoo' } }));
+  }
 }).then(function () {
   console.log('Twikoo 评论系统加载成功');
 }).catch(function (err) {
   console.error('Twikoo 评论系统加载失败:', err);
 });
 </script>
+<script>
+window.COMMENTS_ENHANCE_CONFIG = { service: 'twikoo' };
+</script>
+<script defer src="<%= url_for('/js/widgets/comments-enhance.js') %>"></script>
 <% } else { %>
 <div class="comment-container" style="text-align: center; padding: 2rem;">
     <materialis-typography variant="body2" style="color: var(--s-color-on-surface-variant);">
