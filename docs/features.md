@@ -229,6 +229,80 @@ pwa:
 
 ---
 
+---
+
+## 分享菜单
+
+文章底部提供分享按钮（与点赞、赞赏并列），点击弹出 MD3 分享面板。
+
+```yaml
+share:
+  enable: true
+  items: [wechat, weibo, x, telegram, copy, native]
+  # 可选: wechat / weibo / x / telegram / facebook / copy / native
+```
+
+| 选项 | 说明 |
+|---|---|
+| `wechat` | 复制链接并提示在微信中粘贴（微信不支持网页直接分享） |
+| `weibo` | 分享到微博 |
+| `x` | 分享到 X（Twitter） |
+| `telegram` | 分享到 Telegram |
+| `facebook` | 分享到 Facebook |
+| `copy` | 复制当前链接 |
+| `native` | 调用系统分享（移动端支持，不支持时自动回退为复制） |
+
+> 💡 面板底部同时展示当前文章链接，点击可全选复制。
+
+---
+
+## 鼠标点击特效
+
+点击页面时产生 MD3 风格动效。
+
+```yaml
+click_effect:
+  enable: true
+  mode: ripple    # ripple（水波纹）/ particle（粒子迸发）
+  size: 120       # 水波纹直径（px）
+  color: ""       # 自定义颜色，留空使用主题主色
+```
+
+**特点：**
+
+- 自动跟随主题动态配色，亮暗模式下都协调
+- 输入框、音乐播放器、表情面板等交互密集区域**自动忽略**，不干扰操作
+- 尊重系统「减少动态效果」设置（`prefers-reduced-motion`）
+
+---
+
+## 文章加密
+
+在文章 front-matter 中写一行 `password`，正文会在构建时用 AES-256-GCM 加密，只有输入正确密码才能在浏览器解密查看。
+
+```yaml
+encrypt:
+  enable: true                # 是否启用加密能力
+  hint: "请输入密码查看内容"   # 默认提示文案
+```
+
+```markdown
+---
+title: 我的私密文章
+password: your-secret-password        # 设置后该文章自动加密
+password_hint: 提示：与本站域名有关     # 可选，覆盖默认提示
+---
+```
+
+- 生成的 HTML 中**不含正文明文**，只有密文载荷
+- 文章卡片显示 🔒 标记，摘要不再泄漏
+- 密码在当前会话内记忆，刷新无需重复输入
+- ⚠️ 浏览器解密依赖 WebCrypto，**需要 HTTPS 或 localhost** 环境
+
+> 📖 完整说明（安全细节、文案自定义、常见问题）见 [文章加密](encrypt.md)。
+
+---
+
 ## 音乐球
 右下角的悬浮音乐球，基于网易云音乐。
 
