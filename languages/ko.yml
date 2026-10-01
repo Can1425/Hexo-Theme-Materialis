@@ -41,6 +41,7 @@ notfound:
   title: 페이지를 찾을 수 없습니다
   home: 홈으로 돌아가기
   back: 뒤로 가기
+  suggest: 추천 글
 
 shuoshuo:
   no_talks: 아직 이야기가 없습니다
@@ -123,9 +124,15 @@ privacy:
   learn_more: 자세히 알아보기
 
 share:
-  copy_success: 링크가 복사되었습니다!
-  copy_fail: 복사에 실패했습니다. 수동으로 복사해 주세요
-
+  copy_success: Link copied successfully!
+  copy_fail: Copy failed, please copy manually
+  title: 이 글 공유하기
+  button: 공유
+  wechat: WeChat
+  weibo: Weibo
+  copy_link: 링크 복사
+  more: 더보기
+  wechat_tip: 링크가 복사되었습니다. WeChat에 붙여넣어 공유하세요.
 announcement:
   more: 더 보기
   close: 공지 닫기
@@ -135,3 +142,10 @@ hot:
   desc: 조회수 순 (로컬 열람 기록 기반)
   sort_hot: 인기순
   sort_new: 최신순
+
+encrypt:
+  title: 보호된 글
+  hint: 이 글은 암호화되어 있습니다. 비밀번호를 입력하세요.
+  placeholder: 비밀번호 입력
+  submit: 잠금 해제
+  toggle: 비밀번호 표시 전환

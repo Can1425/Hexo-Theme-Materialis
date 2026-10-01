@@ -41,6 +41,7 @@ notfound:
   title: Pagina non trovata
   home: Torna alla home
   back: Indietro
+  suggest: Potrebbe interessarti
 
 shuoshuo:
   no_talks: Ancora nessun momento
@@ -123,9 +124,15 @@ privacy:
   learn_more: Ulteriori informazioni
 
 share:
-  copy_success: Link copiato con successo!
-  copy_fail: Copia fallita, copia manualmente
-
+  copy_success: Link copied successfully!
+  copy_fail: Copy failed, please copy manually
+  title: Condividi questo articolo
+  button: Condividi
+  wechat: WeChat
+  weibo: Weibo
+  copy_link: Copia link
+  more: Altro
+  wechat_tip: Link copiato. Incollalo in WeChat per condividere.
 announcement:
   more: Scopri di piu
   close: Chiudi avviso
@@ -135,3 +142,10 @@ hot:
   desc: Ordinati per visualizzazioni (in base alla cronologia locale)
   sort_hot: Popolari
   sort_new: Recenti
+
+encrypt:
+  title: Articolo protetto
+  hint: Questo articolo e cifrato. Inserisci la password per leggerlo.
+  placeholder: Inserisci la password
+  submit: Sblocca
+  toggle: Mostra o nascondi la password

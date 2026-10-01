@@ -41,6 +41,7 @@ notfound:
   title: Page not found
   home: Return to homepage
   back: Go back
+  suggest: You might like
 
 shuoshuo:
   no_talks: No shuoshuo yet
@@ -125,7 +126,13 @@ privacy:
 share:
   copy_success: Link copied successfully!
   copy_fail: Copy failed, please copy manually
-
+  title: Share this post
+  button: Share
+  wechat: WeChat
+  weibo: Weibo
+  copy_link: Copy link
+  more: More
+  wechat_tip: Link copied. Paste it in WeChat to share.
 announcement:
   more: Learn more
   close: Close announcement
@@ -135,3 +142,10 @@ hot:
   desc: Sorted by views (based on your local browsing history)
   sort_hot: Hottest
   sort_new: Newest
+
+encrypt:
+  title: Protected post
+  hint: This post is encrypted. Enter the password to read it.
+  placeholder: Enter password
+  submit: Unlock
+  toggle: Show or hide password

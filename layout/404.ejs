@@ -1,88 +1,321 @@
 <style>
+/* ===== 404 页(Material Design 3 Expressive) ===== */
 .notfound-page {
-    min-height: 80vh;
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 64px 20px 80px;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    align-items: stretch;
     gap: 24px;
-    padding: 40px;
 }
 
-/* 404 大卡片 */
-.notfound-card {
+.notfound-page s-card,
+.notfound-page s-chip {
+    --s-elevation-level1: none !important;
+    --s-elevation-level2: none !important;
+    --s-elevation-level3: none !important;
+    --s-elevation-level4: none !important;
+    --s-elevation-level5: none !important;
+    box-shadow: none !important;
+}
+
+.notfound-page > s-card {
     width: 100%;
-    max-width: 400px;
-    background-color: var(--s-color-surface-container);
-    color: var(--s-color-on-surface);
-    border-radius: 28px;
-    --s-color-outline: var(--s-color-on-surface-variant);
+    box-sizing: border-box;
 }
 
-.notfound-icon {
-    font-size: 72px;
-    color: var(--s-color-primary);
-    opacity: 0.7;
+/* ===== Hero ===== */
+.notfound-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 32px !important;
+    padding: 52px 40px 44px;
+    text-align: center;
+    background: linear-gradient(135deg,
+        var(--s-color-primary-container) 0%,
+        var(--s-color-secondary-container) 100%) !important;
+    color: var(--s-color-on-primary-container);
 }
 
-.notfound-code {
-    font-weight: 600;
-    color: var(--s-color-primary);
+.notfound-hero__deco {
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    font-size: 96px;
+    opacity: 0.14;
+    transform: rotate(-12deg);
+    pointer-events: none;
 }
 
-/* 操作按钮卡片 */
+.notfound-hero__icon {
+    position: relative;
+    display: block;
+    font-size: 64px;
+    opacity: 0.85;
+    margin-bottom: 8px;
+}
+
+.notfound-hero__code {
+    position: relative;
+    margin: 0;
+    font-size: 4.5rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-family: 'banner', var(--materialis-font-family, inherit);
+}
+
+.notfound-hero__title {
+    position: relative;
+    margin: 12px 0 0;
+    font-size: 1.15rem;
+    font-weight: 550;
+    opacity: 0.88;
+}
+
+/* ===== 操作按钮 ===== */
 .notfound-actions {
-    width: 100%;
-    max-width: 400px;
-    background-color: var(--s-color-surface-container);
+    border-radius: 24px !important;
+    background: var(--s-color-surface-container) !important;
     color: var(--s-color-on-surface);
-    border-radius: 20px;
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 55%, transparent);
 }
 
 .notfound-actions-inner {
     display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px;
 }
 
-/* 小屏手机 */
-@media (max-width: 480px) {
+.notfound-actions-inner s-button {
+    flex: 1 1 160px;
+}
+
+/* ===== 推荐文章 ===== */
+.notfound-posts {
+    border-radius: 28px !important;
+    padding: 26px 28px;
+    background: var(--s-color-surface-container) !important;
+    color: var(--s-color-on-surface);
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 55%, transparent);
+}
+
+.notfound-posts__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+    font-weight: 650;
+}
+
+.notfound-posts__header material-icon {
+    font-size: 1.25rem;
+    color: var(--s-color-primary);
+}
+
+.notfound-posts__list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.notfound-post {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 14px;
+    color: var(--s-color-on-surface);
+    text-decoration: none;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.notfound-post:hover {
+    background: var(--s-color-surface-container-high);
+    transform: translateX(4px);
+}
+
+.notfound-post material-icon {
+    flex-shrink: 0;
+    font-size: 1rem;
+    color: var(--s-color-outline);
+}
+
+.notfound-post__title {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.notfound-post:hover .notfound-post__title {
+    color: var(--s-color-primary);
+}
+
+.notfound-post__date {
+    flex-shrink: 0;
+    font-size: 0.76rem;
+    color: var(--s-color-on-surface-variant);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ===== 入场动画 ===== */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.55s cubic-bezier(0.05, 0.7, 0.1, 1),
+                transform 0.55s cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+[data-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
     .notfound-page {
-        padding: 24px 16px;
-        gap: 16px;
+        padding: 40px 16px 56px;
+        gap: 18px;
     }
 
-    .notfound-icon {
-        font-size: 56px;
+    .notfound-hero {
+        padding: 40px 24px 34px;
+        border-radius: 28px !important;
+    }
+
+    .notfound-hero__deco {
+        font-size: 72px;
+    }
+
+    .notfound-hero__code {
+        font-size: 3.5rem;
+    }
+
+    .notfound-posts {
+        padding: 20px;
+        border-radius: 24px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .notfound-page {
+        padding: 28px 12px 44px;
+        gap: 14px;
+    }
+
+    .notfound-hero {
+        padding: 34px 18px 28px;
+    }
+
+    .notfound-hero__code {
+        font-size: 3rem;
+    }
+
+    .notfound-actions-inner {
+        flex-direction: column;
+    }
+
+    .notfound-post__date {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal],
+    .notfound-post {
+        transition: none !important;
+        transform: none !important;
     }
 }
 </style>
 
+<%
+/* 取最新 4 篇文章作为「猜你想看」推荐 */
+const _nfPosts = [];
+site.posts.sort('-date').each(function (post) {
+    if (_nfPosts.length < 4) _nfPosts.push(post);
+});
+%>
+
 <div class="notfound-page">
-    <!-- 404 展示 -->
-    <s-card readonly class="notfound-card">
-        <s-empty>
-            <material-icon class="notfound-icon" name="search_off"></material-icon>
-            <materialis-typography variant="h2" class="notfound-code">404</materialis-typography>
-            <materialis-typography variant="h6" style="opacity: 0.8; color: inherit;">
-                <%= __('notfound.title') %>
-            </materialis-typography>
-        </s-empty>
+    <!-- Hero -->
+    <s-card readonly class="notfound-hero" data-reveal>
+        <material-icon class="notfound-hero__deco" name="explore_off"></material-icon>
+        <material-icon class="notfound-hero__icon" name="search_off"></material-icon>
+        <p class="notfound-hero__code">404</p>
+        <p class="notfound-hero__title"><%= __('notfound.title') %></p>
     </s-card>
 
     <!-- 操作按钮 -->
-    <s-card readonly class="notfound-actions">
+    <s-card readonly class="notfound-actions" data-reveal>
         <div class="notfound-actions-inner">
-            <s-button variant="filled" class="materialis-full-width" onclick="window.location.href='<%= url_for('/') %>'">
+            <s-button variant="filled" onclick="window.location.href='<%= url_for('/') %>'">
                 <material-icon slot="start" name="home"></material-icon>
                 <%= __('notfound.home') %>
             </s-button>
-
-            <s-button variant="outlined" class="materialis-full-width" onclick="history.back()">
+            <s-button variant="tonal" onclick="history.back()">
                 <material-icon slot="start" name="arrow_back"></material-icon>
                 <%= __('notfound.back') %>
             </s-button>
         </div>
     </s-card>
+
+    <!-- 推荐文章 -->
+    <% if (_nfPosts.length > 0) { %>
+    <s-card readonly class="notfound-posts" data-reveal>
+        <div class="notfound-posts__header">
+            <material-icon name="auto_stories"></material-icon>
+            <span><%= __('notfound.suggest') %></span>
+        </div>
+        <div class="notfound-posts__list">
+            <% _nfPosts.forEach(function (post) { %>
+                <a class="notfound-post" href="<%= url_for(post.path) %>">
+                    <material-icon name="article"></material-icon>
+                    <span class="notfound-post__title"><%= post.title %></span>
+                    <span class="notfound-post__date"><%= post.date.format('MM-DD') %></span>
+                </a>
+            <% }); %>
+        </div>
+    </s-card>
+    <% } %>
 </div>
+
+<script>
+(function () {
+    var els = document.querySelectorAll('.notfound-page [data-reveal]');
+    if (typeof IntersectionObserver === 'undefined') {
+        els.forEach(function (el) { el.classList.add('is-revealed'); });
+        return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+    els.forEach(function (el) { observer.observe(el); });
+
+    // 首屏立即触发
+    requestAnimationFrame(function () {
+        els.forEach(function (el) {
+            var rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                el.classList.add('is-revealed');
+                observer.unobserve(el);
+            }
+        });
+    });
+})();
+</script>

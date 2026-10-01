@@ -33,6 +33,7 @@ notfound:
   title: 頁面未找到
   home: 返回首頁
   back: 返回上頁
+  suggest: 猜你想看
 
 banner:
   title: Materialis
@@ -124,9 +125,15 @@ privacy:
   learn_more: 了解更多
 
 share:
-  copy_success: 連結複製成功！
-  copy_fail: 複製失敗，請手動複製
-
+  copy_success: 链接复制成功！
+  copy_fail: 复制失败，请手动复制
+  title: 分享這篇文章
+  button: 分享
+  wechat: 微信
+  weibo: 微博
+  copy_link: 複製連結
+  more: 更多
+  wechat_tip: 連結已複製，請打開微信貼上分享
 announcement:
   more: 了解更多
   close: 關閉公告
@@ -136,3 +143,10 @@ hot:
   desc: 按閱讀量排序（數據來自你的本地瀏覽記錄）
   sort_hot: 最熱
   sort_new: 最新
+
+encrypt:
+  title: 加密文章
+  hint: 該文章已加密，請輸入密碼查看內容
+  placeholder: 請輸入訪問密碼
+  submit: 解鎖
+  toggle: 顯示或隱藏密碼

@@ -41,6 +41,7 @@ notfound:
   title: ページが見つかりません
   home: ホームに戻る
   back: 戻る
+  suggest: おすすめ記事
 
 shuoshuo:
   no_talks: つぶやきはまだありません
@@ -123,9 +124,15 @@ privacy:
   learn_more: 詳細を見る
 
 share:
-  copy_success: リンクをコピーしました！
-  copy_fail: コピーに失敗しました。手動でコピーしてください
-
+  copy_success: Link copied successfully!
+  copy_fail: Copy failed, please copy manually
+  title: この記事を共有
+  button: 共有
+  wechat: WeChat
+  weibo: Weibo
+  copy_link: リンクをコピー
+  more: その他
+  wechat_tip: リンクをコピーしました。WeChat に貼り付けて共有してください。
 announcement:
   more: 詳細を見る
   close: お知らせを閉じる
@@ -135,3 +142,10 @@ hot:
   desc: 閲覧数順（ローカル閲覧履歴に基づく）
   sort_hot: 人気順
   sort_new: 新着順
+
+encrypt:
+  title: 保護された記事
+  hint: この記事は暗号化されています。パスワードを入力してください。
+  placeholder: パスワードを入力
+  submit: 解除
+  toggle: パスワードの表示切り替え

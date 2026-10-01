@@ -41,6 +41,7 @@ notfound:
   title: 页面未找到
   home: 返回首页
   back: 返回上页
+  suggest: 猜你想看
 
 shuoshuo:
   no_talks: 暂无说说
@@ -127,7 +128,13 @@ privacy:
 share:
   copy_success: 链接复制成功！
   copy_fail: 复制失败，请手动复制
-
+  title: 分享这篇文章
+  button: 分享
+  wechat: 微信
+  weibo: 微博
+  copy_link: 复制链接
+  more: 更多
+  wechat_tip: 链接已复制，请打开微信粘贴分享
 announcement:
   more: 了解更多
   close: 关闭公告
@@ -137,3 +144,10 @@ hot:
   desc: 按阅读量排序（数据来自你的本地浏览记录）
   sort_hot: 最热
   sort_new: 最新
+
+encrypt:
+  title: 加密文章
+  hint: 该文章已加密，请输入密码查看内容
+  placeholder: 请输入访问密码
+  submit: 解锁
+  toggle: 显示或隐藏密码

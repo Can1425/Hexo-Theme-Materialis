@@ -41,6 +41,7 @@ notfound:
   title: Page non trouvée
   home: Retour à l'accueil
   back: Retour
+  suggest: Vous pourriez aimer
 
 shuoshuo:
   no_talks: Aucun moment pour l'instant
@@ -123,9 +124,15 @@ privacy:
   learn_more: En savoir plus
 
 share:
-  copy_success: Lien copié avec succès !
-  copy_fail: Échec de la copie, veuillez copier manuellement
-
+  copy_success: Link copied successfully!
+  copy_fail: Copy failed, please copy manually
+  title: Partager cet article
+  button: Partager
+  wechat: WeChat
+  weibo: Weibo
+  copy_link: Copier le lien
+  more: Plus
+  wechat_tip: Lien copie. Collez-le dans WeChat pour partager.
 announcement:
   more: En savoir plus
   close: Fermer l annonce
@@ -135,3 +142,10 @@ hot:
   desc: Tries par vues (selon votre historique local)
   sort_hot: Populaires
   sort_new: Recents
+
+encrypt:
+  title: Article protege
+  hint: Cet article est chiffre. Saisissez le mot de passe pour le lire.
+  placeholder: Entrez le mot de passe
+  submit: Deverrouiller
+  toggle: Afficher ou masquer le mot de passe

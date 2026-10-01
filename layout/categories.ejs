@@ -1,539 +1,555 @@
 <style>
+/* ===== 分类页（Material Design 3 Expressive） ===== */
 .categories-page {
-    max-width: 900px;
+    position: relative;
+    max-width: 920px;
     margin: 0 auto;
-    padding: 40px 20px;
+    padding: 40px 20px 64px;
     display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 24px;
 }
 
-/* 顶部头部卡片 */
-.categories-header {
+/* 无边界：清除 sober 组件默认阴影（MD3E 规范） */
+.categories-page s-card,
+.categories-page s-chip,
+.categories-page s-badge,
+.categories-page s-avatar {
+    --s-elevation-level1: none !important;
+    --s-elevation-level2: none !important;
+    --s-elevation-level3: none !important;
+    --s-elevation-level4: none !important;
+    --s-elevation-level5: none !important;
+    box-shadow: none !important;
+}
+
+.categories-page > s-card {
     width: 100%;
     box-sizing: border-box;
-    padding: 40px 32px;
-    border-radius: 28px;
-    background-color: var(--s-color-primary-container);
-    color: var(--s-color-on-primary-container);
+}
+
+/* ===== Hero 头部 ===== */
+.categories-hero {
     position: relative;
     overflow: hidden;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    border-radius: 32px !important;
+    padding: 48px 40px 40px;
+    text-align: center;
+    background: linear-gradient(135deg,
+        var(--s-color-primary-container) 0%,
+        var(--s-color-secondary-container) 100%) !important;
+    color: var(--s-color-on-primary-container);
 }
 
-/* 头部装饰圆 */
-.categories-header::before {
-    content: "";
+.categories-hero__deco {
     position: absolute;
-    top: -40px;
-    right: -40px;
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--s-color-on-primary-container) 6%, transparent);
+    top: 18px;
+    right: 24px;
+    font-size: 88px;
+    opacity: 0.16;
+    transform: rotate(-12deg);
     pointer-events: none;
 }
 
-.categories-header::after {
-    content: "";
-    position: absolute;
-    bottom: -60px;
-    left: 20%;
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--s-color-on-primary-container) 5%, transparent);
-    pointer-events: none;
-}
-
-.categories-header-title {
-    font-size: 1.75rem;
-    font-weight: 500;
-    margin: 0 0 12px 0;
-    line-height: 1.3;
+.categories-hero__title {
     position: relative;
+    margin: 0 0 10px;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-family: 'banner', var(--materialis-font-family, inherit);
 }
 
-.categories-header-sub {
-    font-size: 0.95rem;
-    font-weight: 400;
-    opacity: 0.85;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
+.categories-hero__count {
     position: relative;
-}
-
-.categories-header-sub .count-badge {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-width: 28px;
-    height: 24px;
-    padding: 0 8px;
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--s-color-on-primary-container) 15%, transparent);
-    font-weight: 500;
-    font-size: 0.85rem;
+    gap: 8px;
+    margin: 0;
+    font-size: 0.95rem;
+    opacity: 0.9;
 }
 
-/* 列表容器 */
-.categories-list-wrap {
-    width: 100%;
-    background-color: transparent;
-    border-radius: 24px;
-    overflow: visible;
+.categories-hero__count s-badge {
+    background: color-mix(in srgb, var(--s-color-on-primary-container) 18%, transparent);
+    color: var(--s-color-on-primary-container);
+    font-weight: 700;
 }
 
-/* 分类项分组 */
+/* ===== 分类列表 ===== */
+.categories-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* 单个分类卡片(可折叠) */
 .category-group {
-    margin-bottom: 10px;
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--s-color-surface-container);
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 55%, transparent);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-/* 每个分类项 */
+.category-group:hover {
+    border-color: color-mix(in srgb, var(--s-color-primary) 30%, transparent);
+}
+
+.category-group.is-open {
+    background: var(--s-color-surface-container-high);
+    border-color: color-mix(in srgb, var(--s-color-primary) 42%, transparent);
+}
+
+/* 分类头(点击展开) */
 .category-item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
+    gap: 14px;
+    width: 100%;
+    padding: 16px 18px;
+    box-sizing: border-box;
+    border: none;
+    background: transparent;
     color: var(--s-color-on-surface);
+    font-family: inherit;
+    text-align: left;
     cursor: pointer;
-    user-select: none;
-    -webkit-user-select: none;
-    border-radius: 20px !important;
-    transition: background-color 0.2s ease, box-shadow 0.2s ease;
-    background-color: var(--s-color-surface-container) !important;
-    border: 1px solid color-mix(in srgb, var(--s-color-outline) 12%, transparent);
-    overflow: hidden;
+    transition: background-color 0.25s ease;
 }
 
-.category-item:hover {
-    background-color: var(--s-color-surface-container-high) !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+.category-item:focus-visible {
+    outline: 2px solid var(--s-color-primary);
+    outline-offset: -3px;
+    border-radius: 22px;
 }
 
-.category-item.active {
-    background-color: var(--s-color-secondary-container) !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    border-radius: 20px 20px 0 0 !important;
-    border-bottom-color: transparent;
-}
-
-.category-name {
-    font-weight: 500;
-    font-size: 0.95rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.category-description {
-    flex: 1;
-    min-width: 0;
-    color: var(--s-color-on-surface-variant);
-    font-size: 0.875rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* 分类图标容器 */
 .category-icon-box {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--s-color-primary-container);
-    color: var(--s-color-on-primary-container);
+    width: 46px;
+    height: 46px;
     flex-shrink: 0;
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.category-item.active .category-icon-box {
-    background-color: var(--s-color-primary);
-    color: var(--s-color-on-primary);
+    border-radius: 15px;
+    background: var(--s-color-primary-container);
+    color: var(--s-color-on-primary-container);
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .category-icon-box material-icon {
-    font-size: 24px;
-    transition: transform 0.3s ease;
+    font-size: 23px;
 }
 
-.category-item.active .category-icon-box material-icon {
-    transform: scale(0.9);
+.category-group.is-open .category-icon-box {
+    background: var(--s-color-primary);
+    color: var(--s-color-on-primary);
+    transform: scale(0.94);
 }
 
-/* 文章数量徽章 */
-.category-count-chip {
-    height: 28px;
-    flex-shrink: 0;
-    background: var(--s-color-secondary-container) !important;
-    color: var(--s-color-on-secondary-container) !important;
-    font-weight: 500;
-    transition: background-color 0.3s ease, color 0.3s ease;
+.category-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
 }
 
-.category-item.active .category-count-chip {
-    background: color-mix(in srgb, var(--s-color-primary) 15%, var(--s-color-surface-container)) !important;
-    color: var(--s-color-primary) !important;
-}
-
-.category-count-chip material-icon {
+.category-name {
     font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.35;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.category-group:hover .category-name {
+    color: var(--s-color-primary);
+}
+
+.category-desc {
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--s-color-on-surface-variant);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 文章数胶囊 */
+.category-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    min-height: 28px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--s-color-secondary-container);
+    color: var(--s-color-on-secondary-container);
+    font-size: 0.78rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}
+
+.category-count material-icon {
+    font-size: 0.95rem;
 }
 
 /* 展开箭头 */
-.category-arrow-icon {
-    color: var(--s-color-outline);
-    transition: transform 0.3s ease, color 0.3s ease;
+.category-arrow {
     flex-shrink: 0;
+    color: var(--s-color-outline);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
 }
 
-.category-item:hover .category-arrow-icon {
+.category-group:hover .category-arrow {
     color: var(--s-color-primary);
 }
 
-.category-item.active .category-arrow-icon {
-    transform: rotate(90deg);
+.category-group.is-open .category-arrow {
+    transform: rotate(180deg);
     color: var(--s-color-primary);
 }
 
-/* 文章列表（默认隐藏） */
+/* 折叠面板 */
 .category-articles {
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    background-color: color-mix(in srgb, var(--s-color-surface-container) 50%, transparent);
-    border: 1px solid transparent;
-    border-top: none;
-    border-radius: 0 0 20px 20px;
+    transition: max-height 0.4s cubic-bezier(0.2, 0, 0, 1);
 }
 
-.category-articles.open {
-    max-height: 2000px;
-    border-color: color-mix(in srgb, var(--s-color-outline) 12%, transparent);
+.category-group.is-open .category-articles {
+    max-height: 3000px;
 }
 
 .category-articles-inner {
-    padding: 8px 16px 16px;
     display: flex;
     flex-direction: column;
+    gap: 2px;
+    padding: 4px 14px 16px;
+    border-top: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 45%, transparent);
+    margin-top: 0;
+    padding-top: 12px;
 }
 
-/* 每篇文章项 */
-.category-article-item {
+/* 文章条目 */
+.category-article {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     padding: 10px 12px;
     border-radius: 12px;
-    text-decoration: none;
     color: var(--s-color-on-surface);
-    transition: background-color 0.15s ease, padding-left 0.2s ease;
+    text-decoration: none;
+    transition: background-color 0.2s ease, padding-left 0.25s ease;
 }
 
-.category-article-item:hover {
-    background-color: color-mix(in srgb, var(--s-color-primary) 8%, transparent);
+.category-article:hover {
+    background: color-mix(in srgb, var(--s-color-primary) 10%, transparent);
     padding-left: 16px;
 }
 
-.category-article-item:not(:last-child) {
-    margin-bottom: 2px;
-}
-
-.article-link-title {
-    flex: 1;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 0.9rem;
-    font-weight: 400;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.article-link-title material-icon {
-    font-size: 1rem;
+.category-article material-icon {
     flex-shrink: 0;
+    font-size: 1rem;
     color: var(--s-color-outline);
 }
 
-.article-link-date {
+.category-article__title {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.category-article:hover .category-article__title {
+    color: var(--s-color-primary);
+}
+
+.category-article__date {
     flex-shrink: 0;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: var(--s-color-on-surface-variant);
     font-variant-numeric: tabular-nums;
 }
 
-/* 文章为空 */
 .category-articles-empty {
-    padding: 20px;
+    padding: 16px;
     text-align: center;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     color: var(--s-color-on-surface-variant);
-    opacity: 0.7;
+    opacity: 0.75;
 }
 
-/* 列表底部说明 */
-.categories-list-desc {
+/* ===== 空状态 ===== */
+.categories-empty {
     width: 100%;
-    text-align: center;
-    font-size: 0.8rem;
-    color: var(--s-color-on-surface-variant);
-    opacity: 0.7;
-    margin-top: 8px;
-}
-
-/* 空状态 */
-.categories-empty-state {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    margin-top: 40px;
-}
-
-.categories-empty-card {
-    width: 100%;
-    max-width: 500px;
-    padding: 60px 40px;
-    text-align: center;
-    border-radius: 24px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: var(--s-color-surface-container);
+    max-width: 520px;
+    margin: 0 auto;
+    border-radius: 28px !important;
+    background: var(--s-color-surface-container) !important;
     color: var(--s-color-on-surface);
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 55%, transparent);
+    --s-color-outline: var(--s-color-on-surface-variant);
 }
 
 .categories-empty-icon {
-    font-size: 80px;
-    margin-bottom: 24px;
-    opacity: 0.6;
+    font-size: 56px;
     color: var(--s-color-primary);
+    opacity: 0.7;
 }
 
-.categories-empty-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
+/* ===== 入场动画 ===== */
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.55s cubic-bezier(0.05, 0.7, 0.1, 1),
+                transform 0.55s cubic-bezier(0.05, 0.7, 0.1, 1);
 }
 
-/* 平板设备 */
-@media (max-width: 1024px) {
+[data-reveal].is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+[data-reveal-item] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.45s cubic-bezier(0.05, 0.7, 0.1, 1),
+                transform 0.45s cubic-bezier(0.05, 0.7, 0.1, 1);
+    transition-delay: calc(var(--i, 0) * 40ms);
+}
+
+.is-revealed [data-reveal-item] {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
     .categories-page {
-        padding: 32px 20px;
+        padding: 28px 16px 48px;
         gap: 20px;
     }
 
-    .categories-header {
-        padding: 32px 24px;
-    }
-}
-
-/* 手机设备 */
-@media (max-width: 768px) {
-    .categories-page {
-        padding: 24px 16px;
-        gap: 16px;
+    .categories-hero {
+        padding: 38px 24px 32px;
+        border-radius: 28px !important;
     }
 
-    .categories-header {
-        padding: 28px 22px;
-        border-radius: 24px;
+    .categories-hero__deco {
+        font-size: 68px;
+        top: 14px;
+        right: 18px;
     }
 
-    .categories-header-title {
-        font-size: 1.5rem;
-    }
-
-    .category-icon-box {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
-    }
-
-    .category-icon-box material-icon {
-        font-size: 22px;
-    }
-
-    .category-group {
-        margin-bottom: 8px;
-    }
-
-    .categories-empty-card {
-        padding: 40px 24px;
-    }
-
-    .categories-empty-icon {
-        font-size: 60px;
-        margin-bottom: 20px;
-    }
-}
-
-/* 小屏手机 */
-@media (max-width: 480px) {
-    .categories-page {
-        padding: 20px 12px;
-        gap: 12px;
-    }
-
-    .categories-header {
-        padding: 24px 18px;
-        border-radius: 20px;
-    }
-
-    .categories-header-title {
-        font-size: 1.35rem;
+    .categories-hero__title {
+        font-size: 1.85rem;
     }
 
     .category-item {
-        border-radius: 16px !important;
+        padding: 14px 15px;
+        gap: 12px;
     }
 
-    .category-item.active {
-        border-radius: 16px 16px 0 0 !important;
+    .category-icon-box {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
     }
 
+    .category-icon-box material-icon {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 480px) {
+    .categories-page {
+        padding: 20px 12px 40px;
+        gap: 16px;
+    }
+
+    .categories-hero {
+        padding: 32px 18px 26px;
+    }
+
+    .categories-hero__title {
+        font-size: 1.6rem;
+    }
+
+    .category-name {
+        font-size: 0.94rem;
+    }
+
+    .category-desc {
+        font-size: 0.78rem;
+    }
+
+    .category-count {
+        padding: 3px 10px;
+        font-size: 0.74rem;
+    }
+
+    .category-count material-icon {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal],
+    [data-reveal-item],
+    .category-icon-box,
+    .category-arrow,
     .category-articles {
-        border-radius: 0 0 16px 16px;
-    }
-
-    .category-group {
-        margin-bottom: 8px;
+        transition: none !important;
     }
 }
 </style>
 
 <div class="categories-page">
-    <!-- 页面标题卡片 -->
-    <div class="categories-header">
-        <h1 class="categories-header-title"><%= __('categories.title') %></h1>
-        <div class="categories-header-sub">
-            <material-icon name="folder_special" style="font-size: 1.1rem;"></material-icon>
-            <span><%= __('categories.count_prefix') %></span>
-            <span class="count-badge"><%= site.categories.length %></span>
-            <span><%= __('categories.count_suffix') %></span>
-        </div>
-    </div>
+    <!-- Hero 头部 -->
+    <s-card readonly class="categories-hero" data-reveal>
+        <material-icon class="categories-hero__deco" name="folder_special"></material-icon>
+        <h1 class="categories-hero__title"><%= __('categories.title') %></h1>
+        <% if (site.categories.length > 0) { %>
+            <p class="categories-hero__count">
+                <%= __('categories.count_prefix') %>
+                <s-badge><%= site.categories.length %></s-badge>
+                <%= __('categories.count_suffix') %>
+            </p>
+        <% } %>
+    </s-card>
 
     <!-- 分类列表 -->
     <% if (site.categories.length > 0) { %>
-        <div class="categories-list-wrap">
-            <% site.categories.sort('name').each(function(category) { %>
-                <div class="category-group">
-                    <div class="category-item" onclick="toggleCategory(this)">
-                        <!-- 左侧图标 -->
-                        <div class="category-icon-box">
+        <div class="categories-list" data-reveal>
+            <% site.categories.sort('name').each(function (category, index) { %>
+                <div class="category-group" data-reveal-item style="--i:<%= index %>">
+                    <button type="button" class="category-item" data-category-toggle
+                            aria-expanded="false" aria-controls="category-panel-<%= index %>">
+                        <span class="category-icon-box">
                             <material-icon name="folder"></material-icon>
-                        </div>
+                        </span>
 
-                        <!-- 标题 -->
-                        <div class="category-name"><%= category.name %></div>
+                        <span class="category-info">
+                            <span class="category-name"><%= category.name %></span>
+                            <span class="category-desc">
+                                <% if (category.description) { %>
+                                    <%= category.description %>
+                                <% } else { %>
+                                    <%= category.posts.length %> <%= __('categories.articles') %>
+                                <% } %>
+                            </span>
+                        </span>
 
-                        <!-- 描述 / 文章数 -->
-                        <div class="category-description">
-                            <% if (category.description) { %>
-                                <%= category.description %>
-                            <% } else { %>
-                                <%= category.posts.length %> <%= __('categories.articles') %>
-                            <% } %>
-                        </div>
-
-                        <!-- 右侧：文章数量徽章 -->
-                        <s-chip readonly
-                            class="category-count-chip" variant="assist"
-                        >
-                            <material-icon name="article" slot="start"></material-icon>
+                        <span class="category-count">
+                            <material-icon name="article"></material-icon>
                             <%= category.posts.length %>
-                        </s-chip>
+                        </span>
 
-                        <!-- 右侧箭头 -->
-                        <material-icon
-                            class="category-arrow-icon"
-                            name="chevron_right"
-                        ></material-icon>
-                    </div>
+                        <material-icon class="category-arrow" name="expand_more"></material-icon>
+                    </button>
 
                     <!-- 折叠的文章列表 -->
-                    <div class="category-articles">
+                    <div class="category-articles" id="category-panel-<%= index %>">
                         <% if (category.posts.length > 0) { %>
                             <div class="category-articles-inner">
-                                <% category.posts.sort('date', -1).each(function(post) { %>
-                                    <a
-                                        class="category-article-item"
-                                        href="<%= url_for(post.path) %>"
-                                        title="<%= post.title %>"
-                                    >
-                                        <span class="article-link-title">
-                                            <material-icon name="description"></material-icon>
-                                            <%= post.title %>
-                                        </span>
-                                        <span class="article-link-date">
-                                            <%= date(post.date, 'YYYY-MM-DD') %>
-                                        </span>
+                                <% category.posts.sort('date', -1).each(function (post) { %>
+                                    <a class="category-article" href="<%= url_for(post.path) %>" title="<%= post.title %>">
+                                        <material-icon name="description"></material-icon>
+                                        <span class="category-article__title"><%= post.title %></span>
+                                        <span class="category-article__date"><%= date(post.date, 'YYYY-MM-DD') %></span>
                                     </a>
-                                <% }) %>
+                                <% }); %>
                             </div>
                         <% } else { %>
-                            <div class="category-articles-empty">
-                                <%= __('categories.empty') %>
-                            </div>
+                            <div class="category-articles-empty"><%= __('categories.empty') %></div>
                         <% } %>
                     </div>
                 </div>
-            <% }) %>
+            <% }); %>
         </div>
-
-        <div class="categories-list-desc">
-            <%= __('categories.count_prefix') %> <%= site.categories.length %> <%= __('categories.count_suffix') %>
-        </div>
-    <% } %>
-
-    <!-- 空状态 -->
-    <% if (!site.categories || site.categories.length === 0) { %>
-        <div class="categories-empty-state">
-            <div class="categories-empty-card">
-                <material-icon class="categories-empty-icon" name="category"></material-icon>
-                <div class="categories-empty-content">
-                    <materialis-typography variant="h5" style="margin-bottom: 8px; font-weight: 500;">
-                        <%= __('categories.empty') %>
-                    </materialis-typography>
-                    <materialis-typography variant="body" style="opacity: 0.7; line-height: 1.5;">
-                        <%= __('categories.empty_desc') %>
-                    </materialis-typography>
-                </div>
-            </div>
-        </div>
+    <% } else { %>
+        <!-- 空状态 -->
+        <s-card readonly class="categories-empty">
+            <s-empty>
+                <material-icon class="categories-empty-icon" name="folder_off"></material-icon>
+                <materialis-typography variant="h5" style="font-weight: 500; color: inherit;">
+                    <%= __('categories.empty') %>
+                </materialis-typography>
+                <materialis-typography variant="body" style="opacity: 0.7; line-height: 1.5; color: inherit;">
+                    <%= __('categories.empty_desc') %>
+                </materialis-typography>
+            </s-empty>
+        </s-card>
     <% } %>
 </div>
 
 <script>
-function toggleCategory(el) {
-    var group = el.parentNode;
-    var panel = group.querySelector('.category-articles');
-    var isActive = el.classList.contains('active');
+(function () {
+    'use strict';
 
-    // 关闭所有已展开的分类
-    var allItems = document.querySelectorAll('.category-item.active');
-    var allPanels = document.querySelectorAll('.category-articles.open');
-    for (var i = 0; i < allItems.length; i++) {
-        allItems[i].classList.remove('active');
-        allPanels[i].classList.remove('open');
+    /* ===== 分类折叠(手风琴) ===== */
+    var groups = Array.prototype.slice.call(document.querySelectorAll('.category-group'));
+
+    function close(group) {
+        group.classList.remove('is-open');
+        var btn = group.querySelector('[data-category-toggle]');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
     }
 
-    // 如果当前分类未展开，则展开它
-    if (!isActive) {
-        el.classList.add('active');
-        panel.classList.add('open');
+    function open(group) {
+        group.classList.add('is-open');
+        var btn = group.querySelector('[data-category-toggle]');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
     }
-}
+
+    groups.forEach(function (group) {
+        var btn = group.querySelector('[data-category-toggle]');
+        if (!btn) return;
+
+        btn.addEventListener('click', function () {
+            var isOpen = group.classList.contains('is-open');
+            // 手风琴:先关闭全部
+            groups.forEach(close);
+            if (!isOpen) open(group);
+        });
+    });
+
+    /* ===== 入场动画 ===== */
+    var revealEls = document.querySelectorAll('.categories-page [data-reveal]');
+    if (typeof IntersectionObserver === 'undefined') {
+        revealEls.forEach(function (el) { el.classList.add('is-revealed'); });
+        return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    revealEls.forEach(function (el) { observer.observe(el); });
+
+    requestAnimationFrame(function () {
+        var hero = document.querySelector('.categories-hero[data-reveal]');
+        if (hero) {
+            var rect = hero.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                hero.classList.add('is-revealed');
+                observer.unobserve(hero);
+            }
+        }
+    });
+})();
 </script>
