@@ -145,6 +145,8 @@ hot:
 
 encrypt:
   title: Article protege
+  dialog_title: Saisir le mot de passe
+  open: Saisir le mot de passe
   hint: Cet article est chiffre. Saisissez le mot de passe pour le lire.
   placeholder: Entrez le mot de passe
   submit: Deverrouiller

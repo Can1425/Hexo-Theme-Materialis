@@ -1187,35 +1187,51 @@
                 <s-card readonly variant="filled" class="post-card-wide">
                     <div>
                         <% if (page.encrypted) { %>
-                        <!-- 加密文章:锁界面 + 密文容器 -->
+                        <!-- 加密文章:锁定占位 + 密文容器 -->
                         <div id="post-encrypted" class="post-encrypted">
-                            <div class="post-encrypt-lock" id="post-encrypt-lock">
-                                <span class="post-encrypt-lock__icon">
+                            <div class="post-encrypt-placeholder" id="post-encrypt-placeholder">
+                                <span class="post-encrypt-placeholder__icon">
                                     <material-icon name="lock"></material-icon>
                                 </span>
-                                <p class="post-encrypt-lock__title"><%= __('encrypt.title') %></p>
-                                <p class="post-encrypt-lock__hint"><%= page.password_hint || __('encrypt.hint') %></p>
-
-                                <form class="post-encrypt-form" id="post-encrypt-form" autocomplete="off">
-                                    <div class="post-encrypt-field">
-                                        <input type="password" id="post-encrypt-password"
-                                               placeholder="<%= __('encrypt.placeholder') %>"
-                                               aria-label="<%= __('encrypt.placeholder') %>" required>
-                                        <button type="button" class="post-encrypt-toggle" id="post-encrypt-toggle"
-                                                aria-label="<%= __('encrypt.toggle') %>">
-                                            <material-icon name="visibility"></material-icon>
-                                        </button>
-                                    </div>
-                                    <button type="submit" class="post-encrypt-submit" id="post-encrypt-submit">
-                                        <%= __('encrypt.submit') %>
-                                    </button>
-                                </form>
-
-                                <p class="post-encrypt-error" id="post-encrypt-error" role="alert"></p>
+                                <p class="post-encrypt-placeholder__title"><%= __('encrypt.title') %></p>
+                                <p class="post-encrypt-placeholder__hint"><%= page.password_hint || __('encrypt.hint') %></p>
+                                <s-button variant="filled" id="post-encrypt-open">
+                                    <material-icon slot="start" name="key"></material-icon>
+                                    <%= __('encrypt.open') %>
+                                </s-button>
                             </div>
 
                             <div class="article-content post-encrypted-content" id="post-encrypted-content"></div>
                         </div>
+
+                        <!-- 密码弹窗(MD3E) -->
+                        <s-dialog id="encrypt-dialog" class="encrypt-dialog">
+                            <div slot="title" class="materialis-dialog-title"><%= __('encrypt.dialog_title') %></div>
+                            <div slot="text" class="encrypt-dialog-content">
+                                <div class="encrypt-dialog__icon">
+                                    <material-icon name="lock"></material-icon>
+                                </div>
+                                <p class="encrypt-dialog__hint"><%= page.password_hint || __('encrypt.hint') %></p>
+
+                                <form class="encrypt-dialog__form" id="post-encrypt-form" autocomplete="off">
+                                    <div class="encrypt-dialog__field">
+                                        <input type="password" id="post-encrypt-password"
+                                               placeholder="<%= __('encrypt.placeholder') %>"
+                                               aria-label="<%= __('encrypt.placeholder') %>" required>
+                                        <button type="button" class="encrypt-dialog__toggle" id="post-encrypt-toggle"
+                                                aria-label="<%= __('encrypt.toggle') %>">
+                                            <material-icon name="visibility"></material-icon>
+                                        </button>
+                                    </div>
+                                    <p class="encrypt-dialog__error" id="post-encrypt-error" role="alert"></p>
+                                </form>
+                            </div>
+                            <s-button slot="action" variant="text" id="post-encrypt-cancel"><%= __('common.close') %></s-button>
+                            <s-button slot="action" variant="filled" id="post-encrypt-submit">
+                                <material-icon slot="start" name="lock_open"></material-icon>
+                                <%= __('encrypt.submit') %>
+                            </s-button>
+                        </s-dialog>
 
                         <script type="application/json" id="post-encrypt-payload"><%- page.encrypt_payload %></script>
                         <script defer src="<%= url_for('/js/widgets/post-decrypt.js') %>"></script>

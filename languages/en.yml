@@ -145,6 +145,8 @@ hot:
 
 encrypt:
   title: Protected post
+  dialog_title: Enter password
+  open: Enter password
   hint: This post is encrypted. Enter the password to read it.
   placeholder: Enter password
   submit: Unlock

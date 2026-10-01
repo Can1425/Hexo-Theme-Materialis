@@ -145,6 +145,8 @@ hot:
 
 encrypt:
   title: 保護された記事
+  dialog_title: パスワードを入力
+  open: パスワードを入力
   hint: この記事は暗号化されています。パスワードを入力してください。
   placeholder: パスワードを入力
   submit: 解除

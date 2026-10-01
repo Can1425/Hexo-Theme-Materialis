@@ -145,6 +145,8 @@ hot:
 
 encrypt:
   title: Articolo protetto
+  dialog_title: Inserisci la password
+  open: Inserisci la password
   hint: Questo articolo e cifrato. Inserisci la password per leggerlo.
   placeholder: Inserisci la password
   submit: Sblocca

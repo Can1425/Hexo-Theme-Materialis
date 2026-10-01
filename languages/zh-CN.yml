@@ -147,6 +147,8 @@ hot:
 
 encrypt:
   title: 加密文章
+  dialog_title: 输入访问密码
+  open: 输入密码
   hint: 该文章已加密，请输入密码查看内容
   placeholder: 请输入访问密码
   submit: 解锁

@@ -145,6 +145,8 @@ hot:
 
 encrypt:
   title: 보호된 글
+  dialog_title: 비밀번호 입력
+  open: 비밀번호 입력
   hint: 이 글은 암호화되어 있습니다. 비밀번호를 입력하세요.
   placeholder: 비밀번호 입력
   submit: 잠금 해제

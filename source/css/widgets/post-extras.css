@@ -368,159 +368,54 @@ body.focus-mode .focus-mode-exit {
 .archives-post-item:hover .archives-post-comments {
     color: var(--s-color-primary);
 }
-/* ========== 文章加密锁 ========== */
-.post-encrypt-lock {
+/* ========== 文章加密(锁定占位 + MD3E 弹窗) ========== */
+
+/* 锁定占位(解锁前显示在正文区域) */
+.post-encrypt-placeholder {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 14px;
-    padding: 48px 24px 56px;
+    padding: 56px 24px 64px;
     text-align: center;
 }
 
-.post-encrypt-lock__icon {
+.post-encrypt-placeholder__icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 76px;
-    height: 76px;
-    border-radius: 26px;
+    width: 80px;
+    height: 80px;
+    border-radius: 28px;
     background: linear-gradient(135deg,
         var(--s-color-primary-container),
         var(--s-color-secondary-container));
     color: var(--s-color-on-primary-container);
-    margin-bottom: 4px;
+    margin-bottom: 6px;
 }
 
-.post-encrypt-lock__icon material-icon {
-    font-size: 38px;
+.post-encrypt-placeholder__icon material-icon {
+    font-size: 40px;
 }
 
-.post-encrypt-lock__title {
+.post-encrypt-placeholder__title {
     margin: 0;
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: 650;
     color: var(--s-color-on-surface);
 }
 
-.post-encrypt-lock__hint {
+.post-encrypt-placeholder__hint {
     margin: 0;
     max-width: 42ch;
-    font-size: 0.88rem;
-    line-height: 1.6;
+    font-size: 0.9rem;
+    line-height: 1.65;
     color: var(--s-color-on-surface-variant);
     opacity: 0.85;
 }
 
-.post-encrypt-form {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    max-width: 380px;
+.post-encrypt-placeholder s-button {
     margin-top: 8px;
-}
-
-.post-encrypt-field {
-    position: relative;
-    flex: 1;
-    min-width: 0;
-}
-
-.post-encrypt-field input {
-    width: 100%;
-    height: 48px;
-    padding: 0 44px 0 16px;
-    box-sizing: border-box;
-    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 62%, transparent);
-    border-radius: 999px;
-    background: var(--s-color-surface-container-high);
-    color: var(--s-color-on-surface);
-    font-family: inherit;
-    font-size: 0.9rem;
-    outline: none;
-    transition: border-color 0.25s ease, background-color 0.25s ease;
-}
-
-.post-encrypt-field input:focus {
-    border-color: var(--s-color-primary);
-    background: var(--s-color-surface-container-highest);
-}
-
-.post-encrypt-field input::placeholder {
-    color: var(--s-color-on-surface-variant);
-    opacity: 0.7;
-}
-
-.post-encrypt-toggle {
-    position: absolute;
-    top: 50%;
-    right: 6px;
-    transform: translateY(-50%);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--s-color-on-surface-variant);
-    cursor: pointer;
-    transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-.post-encrypt-toggle:hover {
-    background: color-mix(in srgb, var(--s-color-primary) 12%, transparent);
-    color: var(--s-color-primary);
-}
-
-.post-encrypt-toggle material-icon {
-    font-size: 19px;
-}
-
-.post-encrypt-submit {
-    flex-shrink: 0;
-    min-height: 48px;
-    padding: 0 22px;
-    border: none;
-    border-radius: 999px;
-    background: var(--s-color-primary);
-    color: var(--s-color-on-primary);
-    font-family: inherit;
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
-}
-
-.post-encrypt-submit:hover {
-    transform: translateY(-2px);
-    opacity: 0.92;
-}
-
-.post-encrypt-submit:disabled {
-    opacity: 0.65;
-    cursor: not-allowed;
-    transform: none;
-}
-
-.post-encrypt-submit.is-busy {
-    pointer-events: none;
-}
-
-.post-encrypt-error {
-    min-height: 1.2em;
-    margin: 0;
-    font-size: 0.82rem;
-    color: var(--s-color-error);
-    opacity: 0;
-    transition: opacity 0.25s ease;
-}
-
-.post-encrypt-error.is-visible {
-    opacity: 1;
 }
 
 /* 解密后的正文淡入 */
@@ -538,27 +433,148 @@ body.focus-mode .focus-mode-exit {
     to { opacity: 1; transform: translateY(0); }
 }
 
+/* ===== 密码弹窗(MD3E) ===== */
+.encrypt-dialog {
+    width: min(420px, calc(100vw - 32px));
+}
+
+.encrypt-dialog-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.encrypt-dialog__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 22px;
+    background: linear-gradient(135deg,
+        var(--s-color-primary-container),
+        var(--s-color-secondary-container));
+    color: var(--s-color-on-primary-container);
+}
+
+.encrypt-dialog__icon material-icon {
+    font-size: 30px;
+}
+
+.encrypt-dialog__hint {
+    margin: 0;
+    max-width: 40ch;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--s-color-on-surface-variant);
+    opacity: 0.88;
+}
+
+.encrypt-dialog__form {
+    width: 100%;
+    margin-top: 4px;
+}
+
+.encrypt-dialog__field {
+    position: relative;
+    width: 100%;
+}
+
+.encrypt-dialog__field input {
+    width: 100%;
+    height: 50px;
+    padding: 0 48px 0 18px;
+    box-sizing: border-box;
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 62%, transparent);
+    border-radius: 999px;
+    background: var(--s-color-surface-container-high);
+    color: var(--s-color-on-surface);
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.encrypt-dialog__field input:focus {
+    border-color: var(--s-color-primary);
+    background: var(--s-color-surface-container-highest);
+}
+
+.encrypt-dialog__field input::placeholder {
+    color: var(--s-color-on-surface-variant);
+    opacity: 0.7;
+}
+
+.encrypt-dialog__toggle {
+    position: absolute;
+    top: 50%;
+    right: 7px;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--s-color-on-surface-variant);
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.encrypt-dialog__toggle:hover {
+    background: color-mix(in srgb, var(--s-color-primary) 12%, transparent);
+    color: var(--s-color-primary);
+}
+
+.encrypt-dialog__toggle material-icon {
+    font-size: 19px;
+}
+
+.encrypt-dialog__error {
+    min-height: 1.2em;
+    margin: 8px 0 0;
+    font-size: 0.82rem;
+    color: var(--s-color-error);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.encrypt-dialog__error.is-visible {
+    opacity: 1;
+}
+
 @media (max-width: 480px) {
-    .post-encrypt-lock {
-        padding: 36px 16px 44px;
+    .post-encrypt-placeholder {
+        padding: 40px 16px 48px;
     }
 
-    .post-encrypt-form {
-        flex-direction: column;
-        align-items: stretch;
+    .post-encrypt-placeholder__icon {
+        width: 68px;
+        height: 68px;
+        border-radius: 24px;
     }
 
-    .post-encrypt-submit {
-        width: 100%;
+    .post-encrypt-placeholder__icon material-icon {
+        font-size: 34px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .post-encrypt-submit,
-    .post-encrypted-content.is-revealed {
+    .post-encrypted-content.is-revealed,
+    .encrypt-dialog__field input,
+    .encrypt-dialog__toggle {
         transition: none !important;
         animation: none !important;
         transform: none !important;
+    }
+
+    .encrypt-dialog__toggle {
+        transform: translateY(-50%) !important;
     }
 }
 /* 加密文章卡片上的锁标记 */
