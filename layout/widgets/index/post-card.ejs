@@ -32,7 +32,12 @@
         </div>
 
         <p class="post-card__excerpt">
-            <%- truncate(strip_html(post.content), { length: post.cover ? 90 : 150 }) %>
+            <% if (post.encrypted) { %>
+                <material-icon class="post-card__lock">lock</material-icon>
+                <%= __('encrypt.title') %>
+            <% } else { %>
+                <%- truncate(strip_html(post.content), { length: post.cover ? 90 : 150 }) %>
+            <% } %>
         </p>
 
         <div class="post-card__meta">

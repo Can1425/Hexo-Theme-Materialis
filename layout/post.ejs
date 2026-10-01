@@ -1186,12 +1186,47 @@
                 <!-- 内容卡片 -->
                 <s-card readonly variant="filled" class="post-card-wide">
                     <div>
+                        <% if (page.encrypted) { %>
+                        <!-- 加密文章:锁界面 + 密文容器 -->
+                        <div id="post-encrypted" class="post-encrypted">
+                            <div class="post-encrypt-lock" id="post-encrypt-lock">
+                                <span class="post-encrypt-lock__icon">
+                                    <material-icon name="lock"></material-icon>
+                                </span>
+                                <p class="post-encrypt-lock__title"><%= __('encrypt.title') %></p>
+                                <p class="post-encrypt-lock__hint"><%= page.password_hint || __('encrypt.hint') %></p>
+
+                                <form class="post-encrypt-form" id="post-encrypt-form" autocomplete="off">
+                                    <div class="post-encrypt-field">
+                                        <input type="password" id="post-encrypt-password"
+                                               placeholder="<%= __('encrypt.placeholder') %>"
+                                               aria-label="<%= __('encrypt.placeholder') %>" required>
+                                        <button type="button" class="post-encrypt-toggle" id="post-encrypt-toggle"
+                                                aria-label="<%= __('encrypt.toggle') %>">
+                                            <material-icon name="visibility"></material-icon>
+                                        </button>
+                                    </div>
+                                    <button type="submit" class="post-encrypt-submit" id="post-encrypt-submit">
+                                        <%= __('encrypt.submit') %>
+                                    </button>
+                                </form>
+
+                                <p class="post-encrypt-error" id="post-encrypt-error" role="alert"></p>
+                            </div>
+
+                            <div class="article-content post-encrypted-content" id="post-encrypted-content"></div>
+                        </div>
+
+                        <script type="application/json" id="post-encrypt-payload"><%- page.encrypt_payload %></script>
+                        <script defer src="<%= url_for('/js/widgets/post-decrypt.js') %>"></script>
+                        <% } else { %>
                         <!-- AI 摘要 -->
                         <%- include('widgets/ai-summary') %>
 
                         <div class="article-content">
                             <%- page.content %>
                         </div>
+                        <% } %>
                     </div>
                 </s-card>
 

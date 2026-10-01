@@ -57,6 +57,27 @@ disqus:
   url:  # 可选，自定义页面 URL，默认使用 page.permalink
   identifier:  # 可选，自定义页面标识符，默认使用 page.path
 #---end---
+# 文章分享菜单
+#---start---
+share:
+  enable: true
+  items: [wechat, weibo, x, telegram, copy, native]  # 可选: wechat / weibo / x / telegram / facebook / copy / native
+#---end---
+# 鼠标点击特效
+#---start---
+click_effect:
+  enable: true
+  mode: ripple    # ripple(水波纹) / particle(粒子迸发)
+  size: 120       # 水波纹直径(px)
+  color: ""       # 自定义颜色,留空使用主题主色
+#---end---
+# 文章加密(front-matter 中设置 password 即启用)
+#---start---
+encrypt:
+  enable: true    # 是否启用加密能力
+  hint: "请输入密码查看内容"  # 默认提示文案,可在文章 front-matter 中用 password_hint 覆盖
+#---end---
+
 # 侧边栏配置
 #---start---
 sidebar:

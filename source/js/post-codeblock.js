@@ -149,6 +149,8 @@
         }
     }
 
+    var bound = false;
+
     function init() {
         // 先处理 figure.highlight（Hexo 高亮输出）
         var figures = document.querySelectorAll('figure.highlight');
@@ -163,6 +165,10 @@
             if (pres[j].closest('.mac-code-block')) continue;
             wrapBarePre(pres[j]);
         }
+
+        // 事件委托只绑定一次,便于解密后重复调用 init()
+        if (bound) return;
+        bound = true;
 
         // 事件委托：折叠/展开 & 复制
         document.addEventListener('click', function (e) {
@@ -196,6 +202,10 @@
             }
         });
     }
+
+    // 暴露初始化方法,供文章解密后重新处理动态插入的代码块
+    window.MaterialisCodeBlock = { init: init };
+    document.addEventListener('materialis:contentdecrypted', init);
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
