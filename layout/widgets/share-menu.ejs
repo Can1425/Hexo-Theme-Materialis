@@ -1,0 +1,241 @@
+<%
+/* ===== 分享菜单(MD3 对话框) =====
+ * 配置:share.enable / share.items */
+const _shareCfg = theme.share || {};
+const _shareEnabled = _shareCfg.enable !== false;
+const _shareItems = (Array.isArray(_shareCfg.items) && _shareCfg.items.length > 0)
+    ? _shareCfg.items
+    : ['wechat', 'weibo', 'x', 'telegram', 'copy', 'native'];
+
+const _shareMeta = {
+    wechat:   { icon: 'chat',        label: __('share.wechat') },
+    weibo:    { icon: 'public',      label: __('share.weibo') },
+    x:        { icon: 'tag',         label: 'X' },
+    telegram: { icon: 'send',        label: 'Telegram' },
+    facebook: { icon: 'thumb_up',    label: 'Facebook' },
+    copy:     { icon: 'link',        label: __('share.copy_link') },
+    native:   { icon: 'share',       label: __('share.more') }
+};
+%>
+
+<% if (_shareEnabled && _shareItems.length > 0 && page && page.layout === 'post') { %>
+<s-dialog id="share-dialog" class="share-dialog">
+    <div slot="title" class="materialis-dialog-title"><%= __('share.title') %></div>
+    <div slot="text" class="share-dialog-content">
+        <div class="share-grid" id="share-grid">
+            <% _shareItems.forEach(function (key) { %>
+                <% const meta = _shareMeta[key]; if (!meta) return; %>
+                <button type="button" class="share-item" data-share-key="<%= key %>">
+                    <span class="share-item__icon">
+                        <material-icon name="<%= meta.icon %>"></material-icon>
+                    </span>
+                    <span class="share-item__label"><%= meta.label %></span>
+                </button>
+            <% }); %>
+        </div>
+        <div class="share-url">
+            <material-icon name="link"></material-icon>
+            <input type="text" class="share-url__input" id="share-url-input"
+                   value="<%= page.permalink || url_for(page.path) %>" readonly aria-label="<%= __('share.copy_link') %>">
+        </div>
+    </div>
+    <s-button slot="action" variant="text" id="share-close-btn"><%= __('common.close') %></s-button>
+</s-dialog>
+
+<script>
+(function () {
+    'use strict';
+
+    var COPY_TEXT = '<%= __("share.copy_success") %>';
+    var COPY_FAIL = '<%= __("share.copy_fail") %>';
+    var WECHAT_TIP = '<%= __("share.wechat_tip") %>';
+
+    function notify(message, type) {
+        if (window.MaterialisUI && window.MaterialisUI.notify) {
+            window.MaterialisUI.notify({ message: message, type: type || 'info' });
+        }
+    }
+
+    function copyLink() {
+        var url = window.location.href;
+        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+            notify(COPY_FAIL, 'error');
+            return;
+        }
+        navigator.clipboard.writeText(url)
+            .then(function () { notify(COPY_TEXT, 'success'); })
+            .catch(function () { notify(COPY_FAIL, 'error'); });
+    }
+
+    var DIALOG = document.getElementById('share-dialog');
+    var TRIGGER = document.getElementById('post-share-trigger');
+    var CLOSE = document.getElementById('share-close-btn');
+    var GRID = document.getElementById('share-grid');
+
+    if (!DIALOG || !TRIGGER) return;
+
+    TRIGGER.addEventListener('click', function () { DIALOG.opened = true; });
+    if (CLOSE) CLOSE.addEventListener('click', function () { DIALOG.opened = false; });
+
+    if (!GRID) return;
+
+    GRID.querySelectorAll('[data-share-key]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-share-key');
+            var url = encodeURIComponent(window.location.href);
+            var title = encodeURIComponent(document.title);
+            var shareUrl = '';
+
+            if (key === 'weibo') {
+                shareUrl = 'https://service.weibo.com/share/share.php?url=' + url + '&title=' + title;
+            } else if (key === 'x') {
+                shareUrl = 'https://twitter.com/intent/tweet?url=' + url + '&text=' + title;
+            } else if (key === 'telegram') {
+                shareUrl = 'https://t.me/share/url?url=' + url + '&text=' + title;
+            } else if (key === 'facebook') {
+                shareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + url;
+            } else if (key === 'copy') {
+                copyLink();
+                return;
+            } else if (key === 'wechat') {
+                // 微信不支持网页直接分享,复制链接后提示用户
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(window.location.href).catch(function () {});
+                }
+                notify(WECHAT_TIP, 'info');
+                return;
+            } else if (key === 'native') {
+                if (navigator.share) {
+                    navigator.share({ title: document.title, url: window.location.href }).catch(function () {});
+                } else {
+                    copyLink();
+                }
+                return;
+            }
+
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'noopener,noreferrer,width=680,height=560');
+            }
+        });
+    });
+
+    // 点击输入框自动全选,便于手动复制
+    var urlInput = document.getElementById('share-url-input');
+    if (urlInput) {
+        urlInput.addEventListener('click', function () { urlInput.select(); });
+    }
+})();
+</script>
+
+<style>
+.share-dialog {
+    width: min(440px, calc(100vw - 32px));
+}
+
+.share-dialog-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.share-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 10px;
+}
+
+.share-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 6px 12px;
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 50%, transparent);
+    border-radius: 18px;
+    background: var(--s-color-surface-container-high);
+    color: var(--s-color-on-surface);
+    font-family: inherit;
+    font-size: 0.76rem;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.share-item:hover {
+    transform: translateY(-3px);
+    background: var(--s-color-primary-container);
+    border-color: color-mix(in srgb, var(--s-color-primary) 40%, transparent);
+}
+
+.share-item__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: var(--s-color-surface-container);
+    color: var(--s-color-primary);
+    transition: background-color 0.25s ease;
+}
+
+.share-item:hover .share-item__icon {
+    background: color-mix(in srgb, var(--s-color-primary) 16%, transparent);
+}
+
+.share-item__icon material-icon {
+    font-size: 20px;
+}
+
+.share-item__label {
+    font-weight: 550;
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+.share-url {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 14px;
+    border: 1px solid color-mix(in srgb, var(--s-color-outline-variant) 55%, transparent);
+    border-radius: 999px;
+    background: var(--s-color-surface-container);
+}
+
+.share-url material-icon {
+    flex-shrink: 0;
+    font-size: 1rem;
+    color: var(--s-color-on-surface-variant);
+}
+
+.share-url__input {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    border: none;
+    background: transparent;
+    color: var(--s-color-on-surface-variant);
+    font-family: inherit;
+    font-size: 0.78rem;
+    outline: none;
+}
+
+@media (max-width: 480px) {
+    .share-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .share-item {
+        transition: none !important;
+    }
+}
+</style>
+<% } %>

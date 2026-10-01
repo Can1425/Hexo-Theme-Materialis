@@ -31,6 +31,7 @@
     <%- css('css/widgets/loading.css') %>
     <%- css('css/widgets/post-extras.css') %>
     <%- css('css/widgets/announcement.css') %>
+    <%- css('css/widgets/click-effect.css') %>
 
     <% if (theme.pwa && theme.pwa.enable) { %>
     <link rel="manifest" href="<%= url_for('/manifest.json') %>">
@@ -163,7 +164,17 @@
     </script>
     <script defer src="<%= url_for('/js/widgets/comment-count.js') %>"></script>
     <% } %>
-    <script defer src="<%= url_for('/js/page-transition.js') %>"></script>
+    <% if (theme.click_effect && theme.click_effect.enable) { %>
+    <script>
+    window.CLICK_EFFECT_CONFIG = {
+        enable: true,
+        mode: '<%= theme.click_effect.mode === "particle" ? "particle" : "ripple" %>',
+        size: <%= Number(theme.click_effect.size) || 120 %>,
+        color: '<%= theme.click_effect.color || "" %>'
+    };
+    </script>
+    <script defer src="<%= url_for('/js/widgets/click-effect.js') %>"></script>
+    <% } %>    <script defer src="<%= url_for('/js/page-transition.js') %>"></script>
     <script>
     (function () {
         var fab = document.getElementById('back-to-top-fab');

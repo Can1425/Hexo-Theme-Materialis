@@ -1,9 +1,10 @@
 <%
-/* ===== 文章底部互动区:表情点赞 + 赞赏 ===== */
+/* ===== 文章底部互动区:表情点赞 + 赞赏 + 分享 ===== */
 const _reactionsOn = theme.post_reactions && theme.post_reactions.enable;
 const _rewardOn = theme.reward && theme.reward.enable;
 const _rewardItems = (_rewardOn && Array.isArray(theme.reward.items)) ? theme.reward.items : [];
 const _hasReward = _rewardOn && _rewardItems.length > 0;
+const _shareOn = theme.share && theme.share.enable !== false && page && page.layout === 'post';
 
 const _emojiList = (_reactionsOn && Array.isArray(theme.post_reactions.emojis) && theme.post_reactions.emojis.length > 0)
     ? theme.post_reactions.emojis
@@ -20,7 +21,7 @@ const _normalizeEmoji = function(item) {
 const _reactions = _emojiList.map(_normalizeEmoji).filter(Boolean);
 %>
 
-<% if ((_reactionsOn && _reactions.length > 0) || _hasReward) { %>
+<% if ((_reactionsOn && _reactions.length > 0) || _hasReward || _shareOn) { %>
 <s-card readonly variant="filled" class="post-card-actions">
     <div class="post-actions-inner">
         <% if (_reactionsOn && _reactions.length > 0) { %>
@@ -50,6 +51,19 @@ const _reactions = _emojiList.map(_normalizeEmoji).filter(Boolean);
             <s-button variant="tonal" class="post-reward-trigger" id="post-reward-trigger">
                 <material-icon slot="start" name="coffee"></material-icon>
                 <%= theme.reward.button_text || __('post.reward_button') %>
+            </s-button>
+        </div>
+        <% } %>
+
+        <% if (_shareOn) { %>
+        <div class="post-actions-block post-actions-block--share">
+            <div class="post-actions-label">
+                <material-icon name="share"></material-icon>
+                <span><%= __('share.title') %></span>
+            </div>
+            <s-button variant="tonal" class="post-share-trigger" id="post-share-trigger">
+                <material-icon slot="start" name="share"></material-icon>
+                <%= __('share.button') %>
             </s-button>
         </div>
         <% } %>
@@ -106,4 +120,7 @@ window.POST_REACTIONS_CONFIG = {
 })();
 </script>
 <% } %>
+
+<!-- 分享菜单 -->
+<%- include('share-menu') %>
 <% } %>
