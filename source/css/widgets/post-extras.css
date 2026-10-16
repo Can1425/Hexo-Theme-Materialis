@@ -23,10 +23,6 @@ body.focus-mode .post-container {
     padding-top: 48px;
 }
 
-body.focus-mode .post-banner-row {
-    display: block; /* 沉浸模式下 banner 占满,不预留 TOC 栏 */
-}
-
 body.focus-mode .post-card-wide {
     background: var(--s-color-surface-container-low);
 }

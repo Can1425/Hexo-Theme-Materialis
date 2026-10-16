@@ -883,11 +883,9 @@
     padding: 0;
 }
 
-/* Banner 行与阅读网格使用完全相同的列布局,保证 banner 与文章卡片左对齐 */
+/* Banner 占满整行宽度:左边缘与文章卡片对齐,右侧延伸至目录栏右边缘 */
 .post-banner-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 220px;
-    gap: 24px;
+    display: block;
 }
 
 .post-banner-col {
@@ -1153,10 +1151,6 @@
 @media (max-width: 1179px) {
     .post-reading-grid {
         display: block;
-    }
-
-    .post-banner-row {
-        display: block; /* TOC 栏隐藏,banner 占满全宽 */
     }
 
     .post-toc-rail {
