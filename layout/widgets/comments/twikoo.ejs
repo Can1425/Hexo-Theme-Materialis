@@ -1,6 +1,76 @@
+<%
+  /* 评论区 Cloudflare Turnstile 门禁(可选)
+   * 生效优先级: 文章 front-matter 的 turnstile > 主题 turnstile.enable
+   * 未配置 site_key 或未启用时,以下逻辑完全不影响原有评论功能。 */
+  const _tsCfg = theme.turnstile || {};
+  let _tsOn = _tsCfg.enable === true;
+  if (typeof page.turnstile !== 'undefined') {
+    _tsOn = page.turnstile === true || page.turnstile === 'true';
+  }
+  if (_tsCfg.only_posts !== false && page.layout !== 'post') {
+    _tsOn = false;
+  }
+  const _tsSiteKey = typeof _tsCfg.site_key === 'string' ? _tsCfg.site_key.trim() : '';
+  _tsOn = _tsOn && _tsSiteKey !== '';
+%>
 <% if (theme.twikoo && theme.twikoo.envId) { %>
 <% if (!theme.twikoo.style || theme.twikoo.style !== false) { %>
 <link rel="stylesheet" href="<%= url_for('/css/widgets/comments/twikoo-md3e.css') %>">
+<% } %>
+<% if (_tsOn) { %>
+<link rel="stylesheet" href="<%= url_for('/css/widgets/comments/turnstile.css') %>">
+<div class="turnstile-gate" id="turnstile-gate" data-state="pending">
+    <div class="turnstile-gate__head">
+        <material-icon name="verified_user" aria-hidden="true"></material-icon>
+        <span class="turnstile-gate__text">发表评论前请先完成人机验证</span>
+    </div>
+    <div class="cf-turnstile"
+         data-sitekey="<%= _tsSiteKey %>"
+         data-theme="<%= _tsCfg.theme || 'auto' %>"
+         data-language="zh-cn"
+         data-callback="__tsGatePass"
+         data-error-callback="__tsGateError"
+         data-expired-callback="__tsGateExpire"></div>
+    <p class="turnstile-gate__note" id="turnstile-gate-note"></p>
+</div>
+<script>
+window.__TS_GATE_CONFIG = {
+    enabled: true,
+    /* 组件加载失败/超时后是否放行:true 保证访客不会因 CDN 不可达而无法评论 */
+    failOpen: <%= _tsCfg.fail_open === false ? 'false' : 'true' %>,
+    timeoutMs: <%= Number(_tsCfg.timeout_ms) > 0 ? Number(_tsCfg.timeout_ms) : 15000 %>
+};
+</script>
+<script>
+window.__tsGateVerified = false;
+window.__tsGateFailOpen = false;
+window.__tsGatePass = function () {
+    window.__tsGateVerified = true;
+    var gate = document.getElementById('turnstile-gate');
+    if (gate) { gate.setAttribute('data-state', 'passed'); }
+    var note = document.getElementById('turnstile-gate-note');
+    if (note) { note.textContent = '验证通过，可以发表评论了'; }
+    document.dispatchEvent(new CustomEvent('materialis:turnstile-passed'));
+};
+window.__tsGateExpire = function () {
+    window.__tsGateVerified = false;
+    var gate = document.getElementById('turnstile-gate');
+    if (gate) { gate.setAttribute('data-state', 'expired'); }
+    var note = document.getElementById('turnstile-gate-note');
+    if (note) { note.textContent = '验证已过期，请重新验证'; }
+};
+window.__tsGateError = function () {
+    window.__tsGateFailOpen = true;
+    window.__tsGateVerified = true;
+    var gate = document.getElementById('turnstile-gate');
+    if (gate) { gate.setAttribute('data-state', 'unavailable'); }
+    var note = document.getElementById('turnstile-gate-note');
+    if (note) { note.textContent = '验证组件加载失败，已临时放行评论'; }
+    document.dispatchEvent(new CustomEvent('materialis:turnstile-passed'));
+};
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script defer src="<%= url_for('/js/widgets/turnstile-gate.js') %>"></script>
 <% } %>
 <div id="tcomment"></div>
 <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.min.js"></script>

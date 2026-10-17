@@ -1,0 +1,81 @@
+/* 文章点赞 */
+
+.post-like {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0 16px;
+    font-family: var(--materialis-font-family);
+}
+
+.post-like__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1px solid color-mix(in srgb, var(--s-color-outline) 30%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--s-color-surface-container-high) 85%, transparent);
+    color: var(--s-color-on-surface-variant);
+    font-family: inherit;
+    font-size: 0.9rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.post-like__btn material-icon {
+    font-size: 1.15rem;
+    transition: transform 0.2s ease;
+}
+
+.post-like__btn:hover {
+    background: color-mix(in srgb, var(--s-color-error, #ba1a1a) 12%, transparent);
+    border-color: color-mix(in srgb, var(--s-color-error, #ba1a1a) 45%, transparent);
+    color: var(--s-color-error, #ba1a1a);
+}
+
+.post-like__btn:active {
+    transform: scale(0.97);
+}
+
+.post-like__btn:focus-visible {
+    outline: 2px solid var(--s-color-primary);
+    outline-offset: 2px;
+}
+
+.post-like__btn.is-liked {
+    background: color-mix(in srgb, var(--s-color-error, #ba1a1a) 16%, transparent);
+    border-color: color-mix(in srgb, var(--s-color-error, #ba1a1a) 55%, transparent);
+    color: var(--s-color-error, #ba1a1a);
+}
+
+.post-like__btn.is-liked material-icon {
+    font-variation-settings: 'FILL' 1;
+}
+
+.post-like__btn.is-loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.post-like__count {
+    font-variant-numeric: tabular-nums;
+}
+
+.post-like__note {
+    margin: 0;
+    min-height: 1em;
+    color: var(--s-color-on-surface-variant);
+    font-size: 0.76rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .post-like__btn,
+    .post-like__btn material-icon {
+        transition: none;
+    }
+}

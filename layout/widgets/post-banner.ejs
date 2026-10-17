@@ -1,8 +1,30 @@
-<link rel="stylesheet" href="<%= url_for('/fonts/banner/banner.css') %>">
+<%
+  /* 文章页封面 hero banner
+   * 有 cover 时以封面图作背景 + 渐变遮罩；无 cover 时退回主色容器渐变。
+   * 阅读时长/字数由 post.ejs 传入，未传则自动从正文计算。 */
+  const _coverUrl = page.cover ? url_for(page.cover) : '';
+  const _hasCover = _coverUrl !== '';
 
-<div class="banner-container post-banner">
-    <s-card readonly class="banner-title">
-        <div class="banner-title-text1"><%- titleText1 %></div>
+  const _rt = (typeof readTime !== 'undefined' && readTime) ? readTime : null;
+  const _wc = (typeof wordCount !== 'undefined' && wordCount) ? wordCount : null;
+%>
+
+<section class="post-hero <%= _hasCover ? 'post-hero--cover' : 'post-hero--tonal' %>"
+         aria-labelledby="post-hero-title">
+    <% if (_hasCover) { %>
+        <img class="post-hero__img"
+             src="<%= _coverUrl %>"
+             alt=""
+             aria-hidden="true"
+             loading="eager"
+             decoding="async"
+             fetchpriority="high">
+        <div class="post-hero__scrim" aria-hidden="true"></div>
+    <% } %>
+
+    <div class="post-hero__content">
+        <h1 class="post-hero__title" id="post-hero-title"><%- titleText1 %></h1>
+
         <div class="post-banner-meta" aria-label="文章信息">
             <s-chip readonly class="post-banner-chip post-banner-chip-date" variant="assist">
                 <material-icon name="calendar_today" slot="start"></material-icon>
@@ -23,6 +45,14 @@
                 </s-chip>
             <% } %>
 
+            <% if (_rt) { %>
+                <s-chip readonly class="post-banner-chip post-banner-chip-readtime" variant="assist"
+                        title="<%= _wc ? ('全文约 ' + _wc + ' 字') : '' %>">
+                    <material-icon name="schedule" slot="start"></material-icon>
+                    约 <%= _rt %> 分钟
+                </s-chip>
+            <% } %>
+
             <% if (theme.post_views && theme.post_views.enable) { %>
                 <s-chip readonly class="post-banner-chip post-banner-chip-views" variant="assist">
                     <material-icon name="visibility" slot="start"></material-icon>
@@ -30,8 +60,8 @@
                 </s-chip>
             <% } %>
         </div>
-    </s-card>
-</div>
+    </div>
+</section>
 
 <% if (theme.post_views && theme.post_views.enable) { %>
 <script>

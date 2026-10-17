@@ -27,6 +27,20 @@ twikoo:
   hideAdmin: false # 是否隐藏管理按钮
   # onCommentLoaded: | # 评论加载完成后的自定义逻辑(可选)
   #   console.log('评论已加载');
+# 评论区人机验证(Cloudflare Turnstile)
+# 注意:Twikoo 自身不支持 CAPTCHA,这里是主题在前端加的门禁,
+# 只能挡简单刷评论,脚本直接 POST 你的 Twikoo 接口仍可绕过。
+#---start---
+turnstile:
+  enable: false           # 全局默认:是否要求人机验证
+  site_key: ""            # Cloudflare Turnstile site key(公钥,非密钥)
+  theme: auto             # 组件外观: auto / light / dark
+  only_posts: true        # 仅在文章页启用(about、links 等页面不启用)
+  fail_open: true         # CF 组件加载失败时是否放行(避免国内 CDN 不通导致无法评论)
+  timeout_ms: 15000       # 判定"组件加载失败"的超时(毫秒)
+  # 选择性开启:在文章 front-matter 写 turnstile: true / false 覆盖上面的 enable
+  # 测试用 site key(仅本地调试,永远通过): 1x00000000000000000000AA
+#---end---
 waline:
   serverURL: your_server_url # 填写你的 Waline 服务器地址
   lang: zh-CN # 语言，支持 'zh-CN', 'en'
@@ -112,6 +126,18 @@ post_reactions:
     - "😄"
     - "🤔"
 #---end---
+# 文章点赞(以 Twikoo 评论形式存储,仅 twikoo 生效)
+# 原理: 每次点赞在隐藏路径 <path_prefix><文章路径> 下提交一条评论,
+#       点赞数 = 该隐藏路径的评论数(GET_COMMENTS_COUNT 按 URL 精确统计)。
+#       隐藏路径不生成页面,不会出现在站点上,也不计入文章本身的评论数。
+# 注意: 每次点赞会触发一次 Twikoo 新评论通知(邮件/IM),可在管理面板关闭邮件通知。
+#---start---
+post_like:
+  enable: true               # 是否启用
+  path_prefix: "/__likes"    # 隐藏路径前缀
+  fallback_nick: "路人"       # 读不到访客身份时使用的昵称
+  fallback_mail: "like@noreply.local" # 同上,邮箱
+#---end---
 # 赞赏(文章底部按钮 + 弹窗)
 #---start---
 reward:
@@ -169,7 +195,8 @@ pwa:
     #   sizes: "512x512"
     #   type: "image/png"
   precache: []             # 额外预缓存资源(相对站点根路径)
-#---end---# 相关文章推荐(文章底部显示同分类/标签的文章)
+#---end---
+# 相关文章推荐(文章底部显示同分类/标签的文章)
 #---start---
 related_posts:
   enable: true  # 是否启用

@@ -1,0 +1,34 @@
+<%
+  /* 文章点赞:以 Twikoo 评论形式存储在隐藏路径下。
+   * 仅当评论系统为 twikoo 且已配置真实 envId 时渲染。 */
+  const _plCfg = theme.post_like || {};
+  const _plService = (theme.comment && theme.comment.service) || '';
+  const _plEnv = (theme.twikoo && theme.twikoo.envId) || '';
+  const _plOn = _plCfg.enable !== false
+      && _plService === 'twikoo'
+      && _plEnv && _plEnv !== 'your_server_url';
+  const _plPrefix = _plCfg.path_prefix || '/__likes';
+  const _plPath = _plPrefix + url_for(page.path);
+%>
+<% if (_plOn) { %>
+<link rel="stylesheet" href="<%= url_for('/css/widgets/post-like.css') %>">
+<div class="post-like" id="post-like">
+    <button type="button" class="post-like__btn" id="post-like-btn"
+            aria-pressed="false" aria-label="点赞">
+        <material-icon name="favorite"></material-icon>
+        <span class="post-like__count" id="post-like-count">-</span>
+    </button>
+    <p class="post-like__note" id="post-like-note"></p>
+</div>
+<script>
+window.POST_LIKE_CONFIG = {
+    enable: true,
+    envId: '<%= _plEnv %>',
+    region: '<%= (theme.twikoo && theme.twikoo.region) || "" %>',
+    likePath: '<%= _plPath %>',
+    fallbackNick: '<%= String(_plCfg.fallback_nick || "路人").replace(/'/g, "") %>',
+    fallbackMail: '<%= String(_plCfg.fallback_mail || "like@noreply.local").replace(/'/g, "") %>'
+};
+</script>
+<script defer src="<%= url_for('/js/widgets/post-like.js') %>"></script>
+<% } %>

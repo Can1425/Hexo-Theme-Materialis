@@ -1,0 +1,84 @@
+/* 评论区 Cloudflare Turnstile 门禁 */
+
+.turnstile-gate {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 20px;
+    padding: 18px 20px;
+    border-radius: 20px;
+    background: var(--s-color-surface-container-high);
+    border: 1px solid color-mix(in srgb, var(--s-color-outline) 24%, transparent);
+    box-sizing: border-box;
+    font-family: var(--materialis-font-family);
+}
+
+.turnstile-gate__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--s-color-on-surface);
+    font-size: 0.9rem;
+}
+
+.turnstile-gate__head material-icon {
+    font-size: 1.15rem;
+    color: var(--s-color-primary);
+}
+
+.turnstile-gate__text {
+    line-height: 1.4;
+}
+
+.turnstile-gate__note {
+    margin: 0;
+    min-height: 1em;
+    color: var(--s-color-on-surface-variant);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* 验证通过后弱化整块,避免继续占用视觉重心 */
+.turnstile-gate[data-state="passed"] {
+    background: var(--s-color-surface-container);
+    border-color: color-mix(in srgb, var(--s-color-primary) 35%, transparent);
+}
+
+.turnstile-gate[data-state="passed"] .turnstile-gate__head material-icon {
+    color: var(--s-color-primary);
+}
+
+.turnstile-gate[data-state="passed"] .turnstile-gate__text::after {
+    content: "（已通过）";
+}
+
+/* 未验证就点发送时闪一下提示 */
+.turnstile-gate[data-state="blocked"] {
+    animation: turnstile-gate-nudge 0.4s ease-in-out;
+    border-color: var(--s-color-error, #ba1a1a);
+}
+
+.turnstile-gate[data-state="blocked"] .turnstile-gate__note {
+    color: var(--s-color-error, #ba1a1a);
+}
+
+@keyframes turnstile-gate-nudge {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .turnstile-gate[data-state="blocked"] {
+        animation: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .turnstile-gate {
+        padding: 14px 14px;
+        border-radius: 16px;
+    }
+}

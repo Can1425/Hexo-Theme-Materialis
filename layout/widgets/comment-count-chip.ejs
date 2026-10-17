@@ -12,7 +12,10 @@ const _ccConfigured = _ccService === 'twikoo'
     : Boolean(theme.waline && theme.waline.serverURL && theme.waline.serverURL !== 'your_server_url');
 
 const _ccClass = typeof className !== 'undefined' && className ? className : 'comment-count-chip';
-const _ccPath = typeof path !== 'undefined' ? path : (typeof page !== 'undefined' ? page.path : '');
+const _ccPathRaw = typeof path !== 'undefined' ? path : (typeof page !== 'undefined' ? page.path : '');
+/* 必须与文章页 Twikoo 初始化时用的 location.pathname 完全一致(带前导斜杠),
+ * 否则 getCommentsCount 的 url 对不上,评论数会永远是 0。 */
+const _ccPath = _ccPathRaw ? url_for(_ccPathRaw) : '';
 %>
 <% if (_ccEnabled && _ccConfigured && _ccPath) { %>
 <span class="<%= _ccClass %>" title="<%= __('post.comments') %>">

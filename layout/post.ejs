@@ -876,35 +876,17 @@
     overflow: visible;
 }
 
-.post-layout .post-banner {
+.post-layout .post-hero {
     width: 100%;
-    max-width: none; /* 清除 .banner-container 默认 max-width: 70rem */
     margin: 0 0 12px;
-    padding: 0;
 }
 
-/* Banner 占满整行宽度:左边缘与文章卡片对齐,右侧延伸至目录栏右边缘 */
 .post-banner-row {
     display: block;
 }
 
 .post-banner-col {
     min-width: 0;
-}
-
-.post-layout .post-banner .banner-title {
-    min-height: 0;
-    padding: clamp(24px, 4vw, 44px) clamp(24px, 5vw, 56px);
-    box-sizing: border-box;
-    border-radius: 28px;
-}
-
-.post-layout .post-banner .banner-title-text1 {
-    max-width: 20ch;
-    margin: 0 0 20px;
-    font-size: clamp(2rem, 3.5vw, 3.25rem);
-    line-height: 1.12;
-    overflow-wrap: anywhere;
 }
 
 .post-container {
@@ -1112,21 +1094,6 @@
 }
 
 @media (max-width: 768px) {
-    .post-layout .post-banner {
-        margin: 0 0 12px;
-        padding: 0;
-    }
-
-    .post-layout .post-banner .banner-title {
-        padding: 28px 24px 24px;
-        border-radius: 24px;
-    }
-
-    .post-layout .post-banner .banner-title-text1 {
-        margin-bottom: 16px;
-        font-size: clamp(1.9rem, 9vw, 2.5rem);
-    }
-
     .post-container {
         padding: 12px 16px;
         gap: 16px;
@@ -1172,7 +1139,7 @@
     <div class="post-container">
         <div class="post-banner-row">
             <div class="post-banner-col">
-                <%- include('widgets/post-banner', {titleText1: page.title}) %>
+                <%- include('widgets/post-banner', {titleText1: page.title, readTime: _readTime, wordCount: _wordCount}) %>
             </div>
         </div>
         <div class="post-reading-grid">
@@ -1239,6 +1206,9 @@
                         <% } %>
                     </div>
                 </s-card>
+
+                <!-- 点赞:以 Twikoo 评论形式存储在隐藏路径下 -->
+                <%- include('widgets/post-like') %>
 
                 <!-- 互动区:表情点赞 + 赞赏 -->
                 <%- include('widgets/post-actions') %>
