@@ -67,6 +67,9 @@
     }
 
     document.addEventListener('pointerdown', function (event) {
+        // 春节烟花生效时由 spring-festival.js 接管,避免两种特效叠加
+        if (window.__SPRING_FESTIVAL_FIREWORKS__) return;
+
         // 仅响应鼠标左键(触摸屏默认不触发,避免影响滚动)
         if (event.pointerType === 'touch' && !prefersTouch()) return;
         if (event.pointerType === 'mouse' && event.button !== 0) return;

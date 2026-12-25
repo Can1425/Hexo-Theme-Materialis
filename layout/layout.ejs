@@ -33,6 +33,7 @@
     <%- css('css/widgets/banner.css') %>
     <%- css('css/widgets/announcement.css') %>
     <%- css('css/widgets/click-effect.css') %>
+    <%- css('css/widgets/spring-festival.css') %>
 
     <% if (theme.pwa && theme.pwa.enable) { %>
     <link rel="manifest" href="<%= url_for('/manifest.json') %>">
@@ -91,6 +92,10 @@
 
         <% if (theme.announcement && theme.announcement.enable) { %>
             <%- include('widgets/announcement') %>
+        <% } %>
+
+        <% if (theme.spring_festival && theme.spring_festival.enable) { %>
+            <%- include('widgets/spring-festival') %>
         <% } %>
 
         <% if (typeof page !== 'undefined' && page.layout === 'post') { %>

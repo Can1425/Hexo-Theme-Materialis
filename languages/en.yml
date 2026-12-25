@@ -151,3 +151,6 @@ encrypt:
   placeholder: Enter password
   submit: Unlock
   toggle: Show or hide password
+
+spring_festival:
+  greeting: Happy Lunar New Year

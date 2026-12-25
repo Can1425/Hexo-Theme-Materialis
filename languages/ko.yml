@@ -151,3 +151,6 @@ encrypt:
   placeholder: 비밀번호 입력
   submit: 잠금 해제
   toggle: 비밀번호 표시 전환
+
+spring_festival:
+  greeting: 새해 복 많이 받으세요

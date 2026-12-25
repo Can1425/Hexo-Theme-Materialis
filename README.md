@@ -87,6 +87,7 @@ hexo deploy   # 部署到远程
 | 🔗 分享菜单 | 微博 / X / Telegram / 复制 / 系统分享 | `share` | [配置](docs/features.md#分享菜单) |
 | ✨ 点击特效 | 鼠标点击水波纹 / 粒子动效 | `click_effect` | [配置](docs/features.md#鼠标点击特效) |
 | 🔒 文章加密 | front-matter 设置密码，构建时 AES 加密 | `encrypt` | [配置](docs/encrypt.md) |
+| 🏮 春节彩蛋 | 春节期间自动挂载灯笼/烟花/祝福提示 | `spring_festival` | [配置](docs/features.md#春节主题彩蛋) |
 | 🔗 友链 | 主题内置 / Qexo | `links` | [配置](docs/qexo.md) |
 | 💭 说说 | 主题内置 / Qexo | `shuoshuo` | [配置](docs/qexo.md) |
 | 🎵 音乐球 | 网易云音乐播放（支持自建 API） | `music` | [配置](docs/features.md#音乐球) |

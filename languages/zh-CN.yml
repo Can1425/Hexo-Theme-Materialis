@@ -153,3 +153,6 @@ encrypt:
   placeholder: 请输入访问密码
   submit: 解锁
   toggle: 显示或隐藏密码
+
+spring_festival:
+  greeting: 新春快乐

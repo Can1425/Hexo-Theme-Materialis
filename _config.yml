@@ -92,6 +92,20 @@ encrypt:
   hint: "请输入密码查看内容"  # 默认提示文案,可在文章 front-matter 中用 password_hint 覆盖
 #---end---
 
+# 春节主题彩蛋(可选)
+# 生效期间自动挂载: 红灯笼装饰、点击烟花、新春祝福提示
+#---start---
+spring_festival:
+  enable: true            # 是否启用春节彩蛋
+  mode: auto              # auto(自动识别春节日期) / manual(使用下方日期范围)
+  start: ""               # manual 模式: 开始日期 YYYY-MM-DD
+  end: ""                 # manual 模式: 结束日期 YYYY-MM-DD
+  lanterns: true          # 红灯笼装饰
+  fireworks: true         # 点击放烟花(生效时接管普通点击特效)
+  greeting: ""            # 新春祝福语,留空使用多语言默认文案
+  accent: "#e53935"       # 春节主题色
+#---end---
+
 # 侧边栏配置
 #---start---
 sidebar:

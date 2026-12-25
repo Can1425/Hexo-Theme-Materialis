@@ -1,0 +1,22 @@
+<%
+/* ===== 春节主题彩蛋(可选) =====
+ * 生效期间自动挂载:红灯笼装饰、点击烟花、新春祝福提示。
+ * 自动模式按内置春节日期表(除夕 ~ 正月十五)判断;手动模式按 start/end 日期范围。 */
+const _sf = theme.spring_festival || {};
+const _sfGreeting = _sf.greeting || __('spring_festival.greeting');
+%>
+<% if (_sf.enable) { %>
+<script>
+window.SPRING_FESTIVAL_CONFIG = {
+    enable: true,
+    mode: '<%= _sf.mode === 'manual' ? 'manual' : 'auto' %>',
+    start: '<%= _sf.start || '' %>',
+    end: '<%= _sf.end || '' %>',
+    lanterns: <%= _sf.lanterns === false ? 'false' : 'true' %>,
+    fireworks: <%= _sf.fireworks === false ? 'false' : 'true' %>,
+    greeting: '<%= String(_sfGreeting || '').replace(/'/g, "\\'") %>',
+    accent: '<%= _sf.accent || '#e53935' %>'
+};
+</script>
+<script defer src="<%= url_for('/js/widgets/spring-festival.js') %>"></script>
+<% } %>

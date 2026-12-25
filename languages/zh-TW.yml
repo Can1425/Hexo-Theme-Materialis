@@ -152,3 +152,6 @@ encrypt:
   placeholder: 請輸入訪問密碼
   submit: 解鎖
   toggle: 顯示或隱藏密碼
+
+spring_festival:
+  greeting: 新春快樂

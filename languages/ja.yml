@@ -151,3 +151,6 @@ encrypt:
   placeholder: パスワードを入力
   submit: 解除
   toggle: パスワードの表示切り替え
+
+spring_festival:
+  greeting: 新春おめでとう
